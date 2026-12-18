@@ -903,10 +903,16 @@ const updateCatalog=()=>{
  let visibleCount=0;
 
  products.forEach(product=>{
-  const categoryMatch=activeCategory==='all'||product.dataset.category===activeCategory;
+  // Un producto puede pertenecer a varias categorías sin duplicar su ficha.
+  // data-category conserva la categoría principal; data-categories suma todas las categorías asociadas.
+  const assignedCategories=[
+   product.dataset.category,
+   ...(product.dataset.categories||'').split(',')
+  ].map(category=>category.trim()).filter(Boolean);
+  const categoryMatch=activeCategory==='all'||assignedCategories.includes(activeCategory);
   const searchableText=normalizeCatalogText([
    product.innerText,
-   product.dataset.category,
+   assignedCategories.join(' '),
    product.dataset.tags,
    product.dataset.search
   ].join(' '));
