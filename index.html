@@ -238,10 +238,79 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .product-card .card-icon{height:180px}
 .price{font-size:19px;color:#54b4ff;font-weight:bold;margin:15px 0}
 .product-card .btn{font-size:13px}
-.process{counter-reset:step}
-.process .card:before{
-  counter-increment:step;content:"0" counter(step);
-  color:var(--blue);font-size:25px;font-weight:bold;
+/* Proceso IDEAR 3D: línea interactiva y etapas */
+.process-timeline{
+  --progress:0%;
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
+  margin-top:48px;
+}
+.process-timeline::before,
+.process-timeline::after{
+  content:"";
+  position:absolute;
+  top:27px;
+  left:12.5%;
+  right:12.5%;
+  height:3px;
+  border-radius:4px;
+}
+.process-timeline::before{background:#263b55}
+.process-timeline::after{
+  right:auto;
+  width:var(--progress);
+  max-width:75%;
+  background:linear-gradient(90deg,#0878d1,#43c5ff);
+  box-shadow:0 0 14px rgba(35,160,255,.7);
+  transition:width .65s ease;
+}
+.process-step{position:relative;z-index:1;min-width:0;cursor:pointer;outline:none}
+.process-step:focus-visible .process-number{outline:2px solid #fff;outline-offset:4px}
+.process-number{
+  width:56px;height:56px;margin:0 auto 22px;border-radius:50%;
+  display:grid;place-items:center;color:#9eb5ce;font-weight:800;
+  background:#0c1929;border:2px solid #36516e;
+  box-shadow:0 0 0 7px #091321;transition:.35s ease;
+}
+.process-step.active .process-number,
+.process-step:hover .process-number{
+  color:#fff;border-color:#35aaff;background:#075da4;
+  box-shadow:0 0 0 7px #091321,0 0 24px rgba(35,160,255,.55);
+}
+.process-card{
+  height:100%;overflow:hidden;border:1px solid #203750;border-radius:15px;
+  background:linear-gradient(160deg,rgba(18,34,54,.98),rgba(8,17,30,.98));
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.process-step.active .process-card,
+.process-step:hover .process-card{
+  transform:translateY(-7px);border-color:#238fe0;
+  box-shadow:0 15px 35px rgba(0,105,190,.2);
+}
+.process-image{height:155px;overflow:hidden;background:#10243a}
+.process-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
+.process-step:hover .process-image img,.process-step.active .process-image img{transform:scale(1.06)}
+.process-copy{padding:20px 19px 24px}
+.process-copy small{color:#49b5ff;font-weight:800;letter-spacing:2px}
+.process-copy h3{margin:8px 0;color:#fff;font-size:19px}
+.process-copy p{margin:0;color:#b6c2d2;font-size:14px;line-height:1.65}
+@media(max-width:800px){
+ .process-timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+ .process-timeline::before,.process-timeline::after{display:none}
+ .process-number{margin-bottom:16px}
+}
+@media(max-width:550px){
+ .process-timeline{grid-template-columns:1fr;gap:24px;padding-left:27px}
+ .process-timeline::before,.process-timeline::after{
+   display:block;top:28px;bottom:28px;left:27px;right:auto;width:3px;height:auto;max-width:none;
+ }
+ .process-timeline::after{height:var(--progress);width:3px;max-height:calc(100% - 56px);transition:height .65s ease}
+ .process-step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:17px;align-items:start}
+ .process-number{margin:0;grid-column:1;grid-row:1}
+ .process-card{grid-column:2;grid-row:1}
+ .process-image{height:145px}
 }
 .contact{text-align:center;background:radial-gradient(ellipse at center,#102c49,#070b12 75%)}
 footer{
@@ -617,10 +686,31 @@ header .navlinks {
 <div class="eyebrow">DE LA IDEA AL PRODUCTO</div>
 <h2>Nuestro proceso</h2>
 </div>
-<div class="grid process">
-<div class="card reveal"><h3>Idea</h3><p>Conocemos tu necesidad y propuesta.</p></div>
-<div class="card reveal"><h3>Diseño</h3><p>Preparamos el concepto y las características.</p></div>
-<div class="card reveal"><h3>Fabricación</h3><p>Transformamos el diseño en un objeto real.</p></div>
+<div class="process-timeline" id="processTimeline" style="--progress:0%">
+<div class="process-step active reveal" role="button" tabindex="0" aria-pressed="true">
+<div class="process-number">01</div>
+<div class="process-card">
+<div class="process-image"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Planificación de una idea y bocetos"></div>
+<div class="process-copy"><small>PRIMER PASO</small><h3>Nos contás tu idea</h3><p>Escuchamos tu necesidad y exploramos juntos qué podemos crear.</p></div>
+</div></div>
+<div class="process-step reveal" role="button" tabindex="0" aria-pressed="false">
+<div class="process-number">02</div>
+<div class="process-card">
+<div class="process-image"><img src="https://images.unsplash.com/photo-158109 made-up?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Diseño digital de un producto"></div>
+<div class="process-copy"><small>SEGUNDO PASO</small><h3>Diseñamos la solución</h3><p>Preparamos el modelo digital y definimos medidas, detalles y personalización.</p></div>
+</div></div>
+<div class="process-step reveal" role="button" tabindex="0" aria-pressed="false">
+<div class="process-number">03</div>
+<div class="process-card">
+<div class="process-image"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Fabricación y tecnología en el taller"></div>
+<div class="process-copy"><small>TERCER PASO</small><h3>Fabricamos en 3D</h3><p>Elegimos los materiales y convertimos el diseño en una pieza real.</p></div>
+</div></div>
+<div class="process-step reveal" role="button" tabindex="0" aria-pressed="false">
+<div class="process-number">04</div>
+<div class="process-card">
+<div class="process-image"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Control de calidad del producto terminado"></div>
+<div class="process-copy"><small>ÚLTIMO PASO</small><h3>Controlamos y entregamos</h3><p>Revisamos cada detalle y preparamos tu producto para la entrega.</p></div>
+</div></div>
 </div>
 </div>
 </section>
@@ -656,6 +746,26 @@ filters.forEach(button=>{
   });
  });
 });
+
+const processTimeline=document.getElementById('processTimeline');
+if(processTimeline){
+ const processSteps=[...processTimeline.querySelectorAll('.process-step')];
+ const activateProcessStep=(step)=>{
+  const index=processSteps.indexOf(step);
+  processSteps.forEach((item,i)=>{
+   const active=i===index;
+   item.classList.toggle('active',active);
+   item.setAttribute('aria-pressed',String(active));
+  });
+  processTimeline.style.setProperty('--progress',index===0?'0%':(index/3*75)+'%');
+ };
+ processSteps.forEach(step=>{
+  step.addEventListener('click',()=>activateProcessStep(step));
+  step.addEventListener('keydown',event=>{
+   if(event.key==='Enter'||event.key===' '){event.preventDefault();activateProcessStep(step)}
+  });
+ });
+}
 
 const observer=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
