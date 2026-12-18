@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEAR 3D | Diseño e Impresión 3D</title>
+<meta name="description" content="Diseño, personalización e impresión 3D. Transformamos ideas en objetos reales.">
+<style>
+:root {
+  --blue:#078cff;
+  --bg:#070b12;
+  --card:#101927;
+  --white:#f5f8ff;
+  --muted:#a5b2c4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,11,18,.94);
+  border-bottom:1px solid #1d2b3c;
+  backdrop-filter:blur(15px);
+}
+nav{
+  max-width:1200px;margin:auto;padding:17px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:25px;font-size:13px;color:#d5dfeb}
+.navlinks a:hover{color:var(--blue)}
+.hero{
+  min-height:650px;padding:110px 7%;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse at 75% 45%,#073b70 0%,#101b2c 28%,#070b12 70%);
+}
+.hero-content{max-width:850px;margin:auto;text-align:center}
+.eyebrow{color:#45adff;letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(42px,7vw,78px);line-height:1.08;margin:25px 0}
+h1 span{color:var(--blue)}
+.hero p{max-width:650px;margin:0 auto 30px;color:#c0cada;font-size:18px}
+.btn{
+  display:inline-block;padding:14px 25px;
+  background:var(--blue);border-radius:7px;
+  font-weight:bold;margin:6px;transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 30px #078cff66}
+.btn-outline{background:transparent;border:1px solid var(--blue)}
+section{padding:85px 7%;scroll-margin-top:75px}
+.container{max-width:1150px;margin:auto}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:36px;margin-bottom:12px}
+.section-title p{color:var(--muted)}
+.blue{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+  background:var(--card);border:1px solid #203047;
+  border-radius:12px;padding:25px;transition:.3s;
+}
+.card:hover{transform:translateY(-7px);border-color:var(--blue)}
+.card-icon{
+  height:165px;border-radius:9px;margin-bottom:20px;
+  background:radial-gradient(circle,#154b7b,#101927 70%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:65px;
+}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted);font-size:14px}
+.dark-section{background:#0c1420}
+.about{max-width:800px;margin:auto;text-align:center}
+.about p{color:#b6c2d2;margin-top:18px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.value{padding:25px;border:1px solid #203047;border-radius:10px;text-align:center}
+.value strong{display:block;color:var(--blue);font-size:19px;margin-bottom:8px}
+.filters{text-align:center;margin-bottom:30px}
+.filter{
+  background:#111c2b;border:1px solid #263c56;
+  color:white;padding:10px 17px;border-radius:25px;
+  margin:5px;cursor:pointer;
+}
+.filter.active,.filter:hover{background:var(--blue)}
+.product-card{overflow:hidden}
+.product-card .card-icon{height:180px}
+.price{font-size:19px;color:#54b4ff;font-weight:bold;margin:15px 0}
+.product-card .btn{font-size:13px}
+.process{counter-reset:step}
+.process .card:before{
+  counter-increment:step;content:"0" counter(step);
+  color:var(--blue);font-size:25px;font-weight:bold;
+}
+.contact{text-align:center;background:radial-gradient(ellipse at center,#102c49,#070b12 75%)}
+footer{
+  padding:30px 7%;text-align:center;
+  color:#8190a4;border-top:1px solid #203047;font-size:13px
+}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .values{grid-template-columns:1fr}
+ .navlinks{gap:10px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:550px){
+ nav{align-items:flex-start}
+ .logo{font-size:20px}
+ .navlinks{max-width:210px}
+ .grid{grid-template-columns:1fr}
+ section{padding:65px 6%}
+ .hero{min-height:570px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a href="#inicio" class="logo">IDEAR<span>3D</span></a>
+<div class="navlinks">
+<a href="#inicio">Inicio</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#servicios">Servicios</a>
+<a href="#catalogo">Catálogo</a>
+<a href="#contacto">Contacto</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="hero-content reveal">
+<div class="eyebrow">DISEÑO · INNOVACIÓN · FABRICACIÓN</div>
+<h1>Transformamos <span>ideas</span> en objetos reales.</h1>
+<p>Diseño, personalización e impresión 3D. Creamos productos únicos para personas, emprendimientos y empresas.</p>
+<a href="#catalogo" class="btn">EXPLORAR CATÁLOGO</a>
+<a href="#servicios" class="btn btn-outline">CONOCER SERVICIOS</a>
+</div>
+</section>
+
+<section id="nosotros">
+<div class="container about reveal">
+<div class="section-title">
+<div class="eyebrow">NUESTRA IDENTIDAD</div>
+<h2>¿Quiénes <span class="blue">somos?</span></h2>
+</div>
+<p>En IDEAR 3D creemos que cada idea merece la oportunidad de convertirse en algo real. Trabajamos con diseño y fabricación mediante impresión 3D para crear productos personalizados, funcionales y creativos.</p>
+<p>Combinamos tecnología, creatividad y dedicación para transformar conceptos en objetos.</p>
+<div class="values">
+<div class="value"><strong>MISIÓN</strong>Convertir ideas en productos reales mediante creatividad y tecnología.</div>
+<div class="value"><strong>VISIÓN</strong>Ser una marca reconocida por innovación, diseño y personalización.</div>
+<div class="value"><strong>VALORES</strong>Calidad, compromiso, creatividad e innovación.</div>
+</div>
+</div>
+</section>
+
+<section class="dark-section" id="servicios">
+<div class="container">
+<div class="section-title reveal">
+<div class="eyebrow">LO QUE HACEMOS</div>
+<h2>Diseños <span class="blue">estratégicos</span></h2>
+<p>Soluciones de diseño y fabricación adaptadas a cada necesidad.</p>
+</div>
+<div class="grid">
+<div class="card reveal">
+<div class="card-icon">✏️</div>
+<h3>Diseño personalizado</h3>
+<p>Desarrollo de ideas y objetos adaptados a cada cliente.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">🖨️</div>
+<h3>Impresión 3D</h3>
+<p>Fabricación de objetos mediante tecnología de impresión 3D.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">💡</div>
+<h3>Proyectos especiales</h3>
+<p>Desarrollo de productos exclusivos para particulares y empresas.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="catalogo">
+<div class="container">
+<div class="section-title reveal">
+<div class="eyebrow">NUESTROS PRODUCTOS</div>
+<h2>Catálogo <span class="blue">IDEAR 3D</span></h2>
+<p>Explorá nuestras categorías y encontrá tu próximo producto.</p>
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">Todos</button>
+<button class="filter" data-filter="jarras">Jarras y choperas</button>
+<button class="filter" data-filter="llaveros">Llaveros</button>
+<button class="filter" data-filter="decoracion">Decoración</button>
+<button class="filter" data-filter="personalizados">Personalizados</button>
+</div>
+
+<div class="grid" id="products">
+<div class="card product-card reveal" data-category="jarras">
+<div class="card-icon">🍺</div>
+<h3>Jarras y choperas</h3>
+<p>Productos impresos en 3D, con opciones de personalización.</p>
+<div class="price">Consultar precio</div>
+<a href="#contacto" class="btn">Consultar producto</a>
+</div>
+<div class="card product-card reveal" data-category="llaveros">
+<div class="card-icon">🔑</div>
+<h3>Llaveros personalizados</h3>
+<p>Diseños con nombres, formas y motivos especiales.</p>
+<div class="price">Consultar precio</div>
+<a href="#contacto" class="btn">Consultar producto</a>
+</div>
+<div class="card product-card reveal" data-category="decoracion">
+<div class="card-icon">🖼️</div>
+<h3>Cuadros y decoración</h3>
+<p>Objetos decorativos para darle personalidad a tus espacios.</p>
+<div class="price">Consultar precio</div>
+<a href="#contacto" class="btn">Consultar producto</a>
+</div>
+<div class="card product-card reveal" data-category="personalizados">
+<div class="card-icon">🎁</div>
+<h3>Productos personalizados</h3>
+<p>Ideas únicas diseñadas según tus preferencias.</p>
+<div class="price">Consultar precio</div>
+<a href="#contacto" class="btn">Consultar producto</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dark-section">
+<div class="container">
+<div class="section-title reveal">
+<div class="eyebrow">DE LA IDEA AL PRODUCTO</div>
+<h2>Nuestro proceso</h2>
+</div>
+<div class="grid process">
+<div class="card reveal"><h3>Idea</h3><p>Conocemos tu necesidad y propuesta.</p></div>
+<div class="card reveal"><h3>Diseño</h3><p>Preparamos el concepto y las características.</p></div>
+<div class="card reveal"><h3>Fabricación</h3><p>Transformamos el diseño en un objeto real.</p></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contacto">
+<div class="container reveal">
+<div class="eyebrow">HAGAMOS ALGO INCREÍBLE</div>
+<h2>¿Tenés una idea?</h2>
+<p style="color:#b6c2d2;margin:15px 0 25px">Contactanos y empecemos a darle forma.</p>
+<a href="https://www.instagram.com/" class="btn">Instagram</a>
+<a href="mailto:contacto@idear3d.com" class="btn btn-outline">Enviar un email</a>
+<p style="font-size:12px;color:#8190a4;margin-top:18px">Los datos de contacto definitivos se incorporarán próximamente.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<strong>IDEAR 3D</strong> · Diseño e impresión 3D<br>
+© 2026 IDEAR 3D. Todos los derechos reservados.
+</footer>
+
+<script>
+const filters=document.querySelectorAll('.filter');
+const products=document.querySelectorAll('.product-card');
+
+filters.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filters.forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+  const category=button.dataset.filter;
+  products.forEach(product=>{
+   product.style.display=(category==='all'||product.dataset.category===category)?'block':'none';
+  });
+ });
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
