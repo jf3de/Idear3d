@@ -165,6 +165,53 @@ header .navlinks {
         gap: 15px;
     }
 }
+  
+/* BANNER PRINCIPAL IDEAR 3D */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  background: #061426;
+}
+
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.banner-link {
+  position: absolute;
+  top: 78.5%;
+  height: 9.2%;
+  display: block;
+  z-index: 5;
+  cursor: pointer;
+}
+
+.banner-catalogo {
+  left: 3.2%;
+  width: 22.5%;
+}
+
+.banner-servicios {
+  left: 27%;
+  width: 23.5%;
+}
+
+.banner-link:focus-visible {
+  outline: 3px solid #20cfff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .hero-banner {
+    width: 100%;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -185,15 +232,23 @@ header .navlinks {
 </header>
 
 <main>
-<section class="hero" id="inicio">
-<div class="hero-content reveal">
-<div class="eyebrow">DISEÑO · INNOVACIÓN · FABRICACIÓN</div>
-<h1>Transformamos <span>ideas</span> en objetos reales.</h1>
-<p>Diseño, personalización e impresión 3D. Creamos productos únicos para personas, emprendimientos y empresas.</p>
-<a href="#catalogo" class="btn">EXPLORAR CATÁLOGO</a>
-<a href="#servicios" class="btn btn-outline">CONOCER SERVICIOS</a>
-</div>
+
+<section class="hero-banner" id="inicio">
+  <img
+    src="banner%20prueba.png"
+    alt="IDEAR 3D - Diseño, innovación y fabricación"
+    class="hero-banner-img"
+  >
+
+  <a href="#catalogo"
+     class="banner-link banner-catalogo"
+     aria-label="Explorar catálogo"></a>
+
+  <a href="#servicios"
+     class="banner-link banner-servicios"
+     aria-label="Conocer servicios"></a>
 </section>
+
 
 <section id="nosotros">
 <div class="container about reveal">
