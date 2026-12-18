@@ -312,7 +312,16 @@ section{padding:85px 7%;scroll-margin-top:75px}
  .process-card{grid-column:2;grid-row:1}
  .process-image{height:145px}
 }
-.contact{text-align:center;background:radial-gradient(ellipse at center,#102c49,#070b12 75%)}
+.contact{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 45%,#123c63 0%,#0b192a 43%,#070b12 78%)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(7,140,255,.16),transparent 58%)}
+.contact .container{max-width:850px}
+.contact h2{font-size:clamp(34px,5vw,54px);line-height:1.12;margin:18px 0}
+.contact-lead{max-width:690px;margin:0 auto 30px;color:#c4d2e2;font-size:17px;line-height:1.75}
+.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.contact-actions .btn{margin:0;padding:15px 25px}
+.whatsapp-btn{background:linear-gradient(135deg,#16a765,#0c8f56);box-shadow:0 8px 28px rgba(22,167,101,.22)}
+.whatsapp-btn:hover{box-shadow:0 10px 32px rgba(22,167,101,.38)}
+.contact-note{margin-top:23px;color:#8fa8c1;font-size:13px}
 footer{
   padding:30px 7%;text-align:center;
   color:#8190a4;border-top:1px solid #203047;font-size:13px
@@ -718,11 +727,13 @@ header .navlinks {
 <section class="contact" id="contacto">
 <div class="container reveal">
 <div class="eyebrow">HAGAMOS ALGO INCREÍBLE</div>
-<h2>¿Tenés una idea?</h2>
-<p style="color:#b6c2d2;margin:15px 0 25px">Contactanos y empecemos a darle forma.</p>
-<a href="https://www.instagram.com/" class="btn">Instagram</a>
-<a href="mailto:contacto@idear3d.com" class="btn btn-outline">Enviar un email</a>
-<p style="font-size:12px;color:#8190a4;margin-top:18px">Los datos de contacto definitivos se incorporarán próximamente.</p>
+<h2>Tu próxima idea <span class="blue">empieza acá.</span></h2>
+<p class="contact-lead">¿Tenés un proyecto en mente, necesitás un producto personalizado o simplemente querés explorar posibilidades? En IDEAR 3D te ayudamos a darle forma.</p>
+<div class="contact-actions">
+<a href="https://wa.me/5493813612375?text=Hola%20IDEAR%203D%2C%20quiero%20hacer%20una%20consulta%20sobre%20un%20proyecto." class="btn whatsapp-btn" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp ↗</a>
+<a href="https://www.instagram.com/" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Ver Instagram</a>
+</div>
+<p class="contact-note">Contanos tu idea. Nosotros te ayudamos a hacerla realidad.</p>
 </div>
 </section>
 </main>
