@@ -36,7 +36,37 @@ nav{
 .logo{font-size:25px;font-weight:800;letter-spacing:2px}
 .logo span{color:var(--blue)}
 .navlinks{display:flex;gap:25px;font-size:13px;color:#d5dfeb}
-.navlinks a:hover{color:var(--blue)}
+.navlinks a{
+  position:relative;
+  display:inline-block;
+  padding:8px 0;
+  transition:color .25s ease,text-shadow .25s ease;
+}
+.navlinks a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:1px;
+  height:2px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#168cff,#62c8ff);
+  box-shadow:0 0 6px #168cff,0 0 13px #168cffaa;
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .28s ease;
+}
+.navlinks a:hover,
+.navlinks a:focus-visible,
+.navlinks a.nav-selected{
+  color:#55baff;
+  text-shadow:0 0 10px #168cff88;
+}
+.navlinks a:hover::after,
+.navlinks a:focus-visible::after,
+.navlinks a.nav-selected::after{
+  transform:scaleX(1);
+}
 .hero{
   min-height:650px;padding:110px 7%;
   display:flex;align-items:center;
@@ -744,6 +774,16 @@ header .navlinks {
 </footer>
 
 <script>
+const navLinks=document.querySelectorAll('.navlinks a');
+navLinks.forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.forEach(item=>item.classList.remove('nav-selected'));
+  link.classList.add('nav-selected');
+ });
+});
+const initialNavLink=document.querySelector('.navlinks a[href="'+(location.hash||'#inicio')+'"]');
+if(initialNavLink) initialNavLink.classList.add('nav-selected');
+
 const filters=document.querySelectorAll('.filter');
 const products=document.querySelectorAll('.product-card');
 
