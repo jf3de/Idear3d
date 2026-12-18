@@ -292,14 +292,19 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .product-modal-backdrop{position:absolute;inset:0;background:rgba(0,5,13,.84);backdrop-filter:blur(7px)}
 .product-modal-panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;width:min(100%,1000px);max-height:90vh;overflow:auto;padding:28px;background:#0c1726;border:1px solid rgba(98,186,255,.35);border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.55)}
 .product-modal-close{position:absolute;right:14px;top:10px;z-index:2;width:38px;height:38px;border:1px solid #38516d;border-radius:50%;background:#14243a;color:#fff;font-size:27px;cursor:pointer}
-.product-modal-gallery{display:grid;gap:12px;align-content:start}
-.product-modal-gallery img{display:block;width:100%;max-height:390px;object-fit:contain;border-radius:12px;background:#07111e}
+.product-modal-gallery{position:relative;display:block;align-self:start;min-width:0}
+.product-modal-gallery .gallery-image{display:none;width:100%;height:390px;max-height:52vh;object-fit:contain;border-radius:12px;background:#07111e}
+.product-modal-gallery .gallery-image.is-active{display:block}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:1px solid rgba(98,186,255,.55);border-radius:50%;background:rgba(5,16,30,.88);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.gallery-prev{left:12px}.gallery-next{right:12px}
+.gallery-arrow:hover{background:#153252}
+.gallery-counter{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:20px;background:rgba(5,16,30,.82);color:#dcecff;font-size:12px}
 .product-modal-details{padding:12px 8px;color:#e7f0fa}
 .product-modal-details h2{margin:8px 0 12px}
 .product-modal-details p,.product-modal-details li{line-height:1.7;color:#c5d4e4}
 .product-modal-details ul{padding-left:20px;margin-bottom:24px}
 body.modal-open{overflow:hidden}
-@media(max-width:700px){.product-cover img{height:210px}.product-modal{padding:10px}.product-modal-panel{grid-template-columns:1fr;gap:16px;padding:18px;max-height:94vh}.product-modal-gallery{grid-template-columns:1fr 1fr}.product-modal-gallery img{height:190px}.product-modal-details{padding:4px}.product-modal-details h2{font-size:22px}}
+@media(max-width:700px){.product-cover img{height:210px}.product-modal{padding:10px}.product-modal-panel{grid-template-columns:1fr;gap:16px;padding:18px;max-height:94vh}.product-modal-gallery .gallery-image{height:260px;max-height:38vh}.gallery-arrow{width:36px;height:36px;font-size:27px}.product-modal-details{padding:4px}.product-modal-details h2{font-size:22px}}
 
 .product-category{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#62baff;margin-bottom:8px}
 .product-info h3{margin:0 0 10px}
@@ -833,9 +838,12 @@ header .navlinks {
 <div class="product-modal-backdrop" data-modal-close></div>
 <div class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
 <button class="product-modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button>
-<div class="product-modal-gallery">
-<img src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors en posición de soporte">
-<img src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12">
+<div class="product-modal-gallery" aria-label="Fotos del producto">
+<img class="gallery-image is-active" src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors en posición de soporte">
+<img class="gallery-image" src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12">
+<button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior">‹</button>
+<button class="gallery-arrow gallery-next" type="button" aria-label="Foto siguiente">›</button>
+<div class="gallery-counter" aria-live="polite">1 / 2</div>
 </div>
 <div class="product-modal-details">
 <div class="product-category">LLAVEROS · SOPORTES · PERSONALIZADOS</div>
@@ -971,8 +979,20 @@ if(catalogSearch) catalogSearch.addEventListener('input',updateCatalog);
 
 const productModal=document.getElementById('productModal');
 const productCard=document.querySelector('#catalogo .product-card');
+const galleryImages=[...(productModal?.querySelectorAll('.gallery-image')||[])];
+let galleryIndex=0;
+const showGalleryImage=(index)=>{
+ if(!galleryImages.length) return;
+ galleryIndex=(index+galleryImages.length)%galleryImages.length;
+ galleryImages.forEach((img,i)=>img.classList.toggle('is-active',i===galleryIndex));
+ const counter=productModal.querySelector('.gallery-counter');
+ if(counter) counter.textContent=(galleryIndex+1)+' / '+galleryImages.length;
+};
+productModal?.querySelector('.gallery-prev')?.addEventListener('click',event=>{event.stopPropagation();showGalleryImage(galleryIndex-1);});
+productModal?.querySelector('.gallery-next')?.addEventListener('click',event=>{event.stopPropagation();showGalleryImage(galleryIndex+1);});
 const openProductModal=()=>{
  if(!productModal) return;
+ showGalleryImage(0);
  productModal.classList.add('is-open');
  productModal.setAttribute('aria-hidden','false');
  document.body.classList.add('modal-open');
@@ -997,6 +1017,8 @@ if(productCard){
 productModal?.querySelectorAll('[data-modal-close]').forEach(element=>element.addEventListener('click',closeProductModal));
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&productModal?.classList.contains('is-open')) closeProductModal();
+ if(productModal?.classList.contains('is-open')&&event.key==='ArrowRight') showGalleryImage(galleryIndex+1);
+ if(productModal?.classList.contains('is-open')&&event.key==='ArrowLeft') showGalleryImage(galleryIndex-1);
 });
 
 const processTimeline=document.getElementById('processTimeline');
