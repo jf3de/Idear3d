@@ -574,18 +574,32 @@ header .navlinks {
 }
 
 
-/* Ajustes móviles: compactar las tarjetas e iconos de Servicios */
+/* Ajustes móviles: iconos compactos y tarjetas proporcionadas */
 @media (max-width: 600px) {
   #servicios .card {
-    padding: 20px 18px;
+    padding: 18px 16px;
   }
   #servicios .card-icon {
-    height: 92px;
-    margin-bottom: 14px;
+    height: 58px !important;
+    min-height: 58px;
+    margin: 0 0 12px !important;
+    background: radial-gradient(ellipse at center,rgba(20,112,190,.13),rgba(16,25,39,0) 72%);
   }
   #servicios .card-icon svg {
-    width: 56px;
-    height: 56px;
+    display: block;
+    width: 38px !important;
+    height: 38px !important;
+    max-width: 38px;
+    max-height: 38px;
+    filter: drop-shadow(0 0 7px rgba(35,150,255,.25));
+  }
+  #servicios .card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  #servicios .card p {
+    font-size: 13px;
+    line-height: 1.5;
   }
 }
 </style>
