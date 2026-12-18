@@ -278,6 +278,13 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .catalog-content{min-width:0}
 .catalog-empty{padding:45px 24px;text-align:center;color:#c5d4e4;background:rgba(7,16,29,.62);border:1px dashed rgba(98,186,255,.35);border-radius:14px}
 @media(max-width:760px){.catalog-layout{grid-template-columns:1fr;gap:18px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-heading{grid-column:1/-1}.filter{font-size:13px;padding:10px}.filter.active,.filter:hover{transform:none}}
+.product-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.product-gallery img{display:block;width:100%;height:220px;object-fit:cover;border-radius:10px;background:#0b1524}
+.product-info{padding:18px}
+.product-category{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#62baff;margin-bottom:8px}
+.product-info h3{margin:0 0 10px}
+.product-info p{line-height:1.6;color:#c5d4e4}
+@media(max-width:600px){.product-gallery img{height:150px}}
 .product-card{overflow:hidden}
 .product-card .card-icon{height:180px}
 .price{font-size:19px;color:#54b4ff;font-weight:bold;margin:15px 0}
@@ -788,33 +795,18 @@ header .navlinks {
 
 <div class="catalog-content">
 <div class="grid" id="products">
-<div class="card product-card reveal" data-category="jarras">
-<div class="card-icon">🍺</div>
-<h3>Jarras y choperas</h3>
-<p>Productos impresos en 3D, con opciones de personalización.</p>
-<div class="price">Consultar precio</div>
-<a href="#contacto" class="btn">Consultar producto</a>
+<div class="card product-card reveal" data-category="llaveros" data-categories="soportes" data-tags="boca cabj futbol xeneize azul amarillo portacelular celular personalizable equipo">
+<div class="product-gallery">
+<img src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Soporte para celular y llavero Boca Juniors abierto" loading="lazy">
+<img src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12" loading="lazy">
 </div>
-<div class="card product-card reveal" data-category="llaveros">
-<div class="card-icon">🔑</div>
-<h3>Llaveros personalizados</h3>
-<p>Diseños con nombres, formas y motivos especiales.</p>
-<div class="price">Consultar precio</div>
-<a href="#contacto" class="btn">Consultar producto</a>
+<div class="product-info">
+<div class="product-category">LLAVEROS · SOPORTES</div>
+<h3>Llavero portacelular Boca Juniors</h3>
+<p>Dos funciones en un solo accesorio: llevá tu llavero con vos y usalo como soporte para apoyar el celular. Fabricado mediante impresión 3D y personalizable con los colores de tu equipo favorito.</p>
+<div class="price">$3.000</div>
+<a href="https://wa.me/5493813640546?text=Hola%2C%20quiero%20consultar%20por%20el%20llavero%20portacelular" class="btn" target="_blank" rel="noopener">Consultar producto</a>
 </div>
-<div class="card product-card reveal" data-category="decoracion">
-<div class="card-icon">🖼️</div>
-<h3>Cuadros y decoración</h3>
-<p>Objetos decorativos para darle personalidad a tus espacios.</p>
-<div class="price">Consultar precio</div>
-<a href="#contacto" class="btn">Consultar producto</a>
-</div>
-<div class="card product-card reveal" data-category="personalizados">
-<div class="card-icon">🎁</div>
-<h3>Productos personalizados</h3>
-<p>Ideas únicas diseñadas según tus preferencias.</p>
-<div class="price">Consultar precio</div>
-<a href="#contacto" class="btn">Consultar producto</a>
 </div>
 </div>
 <div class="catalog-empty" id="catalogEmpty" hidden>Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.</div>
