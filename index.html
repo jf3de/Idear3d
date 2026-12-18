@@ -177,7 +177,7 @@ header .navlinks {
 }
 .hero-image-wrap {
   position: relative;
-  width: min(100%, 1080px);
+  width: min(100%, 1400px);
   margin: 0 auto;
   line-height: 0;
   background: var(--bg);
@@ -194,15 +194,25 @@ header .navlinks {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    var(--bg) 0%,
-    rgba(7,11,18,.72) 1.2%,
-    transparent 3.2%,
-    transparent 96.8%,
-    rgba(7,11,18,.72) 98.8%,
-    var(--bg) 100%
-  );
+  background:
+    linear-gradient(90deg,
+      var(--bg) 0%,
+      rgba(7,11,18,.96) 4%,
+      rgba(7,11,18,.72) 9%,
+      rgba(7,11,18,.28) 14%,
+      transparent 19%,
+      transparent 81%,
+      rgba(7,11,18,.28) 86%,
+      rgba(7,11,18,.72) 91%,
+      rgba(7,11,18,.96) 96%,
+      var(--bg) 100%),
+    linear-gradient(180deg,
+      var(--bg) 0%,
+      rgba(7,11,18,.65) 5%,
+      transparent 13%,
+      transparent 87%,
+      rgba(7,11,18,.65) 95%,
+      var(--bg) 100%);
 }
 /* Zonas transparentes alineadas con los botones que ya están dibujados en la imagen */
 .hero-hotspot {
