@@ -213,12 +213,14 @@ header .navlinks {
 .hero-content {
   position: relative;
   z-index: 1;
-  width: min(100%, 1250px);
+  width: min(100%, 1400px);
   margin: 0 auto;
   text-align: left;
+  /* Alinea el bloque del banner con el inicio visual del encabezado */
+  transform: translateX(-7vw);
 }
 .hero-copy {
-  width: min(54%, 650px);
+  width: min(68%, 760px);
   padding: 8px 0;
 }
 .hero-eyebrow {
@@ -282,7 +284,8 @@ header .navlinks {
     padding: 58px 6%;
     background-position: 58% center;
   }
-  .hero-copy { width: min(68%, 590px); }
+  .hero-content { transform: translateX(-4vw); }
+  .hero-copy { width: min(76%, 650px); }
   .hero-copy h1 { font-size: clamp(34px, 5.4vw, 50px); }
 }
 @media (max-width: 600px) {
@@ -301,6 +304,7 @@ header .navlinks {
       rgba(7,11,18,.10) 100%);
   }
   .hero-banner::after { opacity: .35; }
+  .hero-content { transform: none; }
   .hero-copy { width: 100%; max-width: 520px; }
   .hero-eyebrow { font-size: 10px; letter-spacing: 1.5px; }
   .hero-copy h1 { font-size: clamp(34px, 9vw, 45px); margin: 18px 0 12px; }
