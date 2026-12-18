@@ -75,6 +75,39 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .card h3{margin-bottom:10px}
 .card p{color:var(--muted);font-size:14px}
 .dark-section{background:#0c1420}
+#servicios{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#07111e;
+}
+#servicios::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(115deg,rgba(4,10,19,.84),rgba(5,13,25,.76) 52%,rgba(4,10,19,.84));
+  pointer-events:none;
+}
+#servicios .services-bg-video{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.48;
+  filter:blur(1px) saturate(.82) brightness(.82);
+  pointer-events:none;
+}
+#servicios > .container{
+  position:relative;
+  z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  #servicios .services-bg-video{display:none}
+}
 .about{max-width:800px;margin:auto;text-align:center}
 .about p{color:#b6c2d2;margin-top:18px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
@@ -356,6 +389,9 @@ header .navlinks {
 
 
 <section class="dark-section" id="servicios">
+<video class="services-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+<source src="video-diseno-estrategico.mp4" type="video/mp4">
+</video>
 <div class="container">
 <div class="section-title reveal">
 <div class="eyebrow">LO QUE HACEMOS</div>
