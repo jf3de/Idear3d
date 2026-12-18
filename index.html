@@ -278,13 +278,31 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .catalog-content{min-width:0}
 .catalog-empty{padding:45px 24px;text-align:center;color:#c5d4e4;background:rgba(7,16,29,.62);border:1px dashed rgba(98,186,255,.35);border-radius:14px}
 @media(max-width:760px){.catalog-layout{grid-template-columns:1fr;gap:18px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-heading{grid-column:1/-1}.filter{font-size:13px;padding:10px}.filter.active,.filter:hover{transform:none}}
-.product-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
-.product-gallery img{display:block;width:100%;height:220px;object-fit:cover;border-radius:10px;background:#0b1524}
+.product-cover{position:relative;padding:10px;cursor:pointer}
+.product-cover img{display:block;width:100%;height:270px;object-fit:cover;border-radius:10px;background:#0b1524}
+.product-view-hint{position:absolute;right:20px;bottom:20px;padding:7px 11px;border-radius:20px;background:rgba(5,16,30,.88);color:#fff;font-size:11px;border:1px solid rgba(98,186,255,.45)}
+.product-card{cursor:pointer;transition:transform .2s,border-color .2s}
+.product-card:hover{transform:translateY(-4px);border-color:rgba(98,186,255,.6)}
 .product-info{padding:18px}
+.product-open-label{display:inline-block;color:#62baff;font-size:12px;font-weight:700;margin-top:8px}
+.product-modal{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;padding:24px}
+.product-modal.is-open{display:flex}
+.product-modal-backdrop{position:absolute;inset:0;background:rgba(0,5,13,.84);backdrop-filter:blur(7px)}
+.product-modal-panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;width:min(100%,1000px);max-height:90vh;overflow:auto;padding:28px;background:#0c1726;border:1px solid rgba(98,186,255,.35);border-radius:18px;box-shadow:0 25px 80px rgba(0,0,0,.55)}
+.product-modal-close{position:absolute;right:14px;top:10px;z-index:2;width:38px;height:38px;border:1px solid #38516d;border-radius:50%;background:#14243a;color:#fff;font-size:27px;cursor:pointer}
+.product-modal-gallery{display:grid;gap:12px;align-content:start}
+.product-modal-gallery img{display:block;width:100%;max-height:390px;object-fit:contain;border-radius:12px;background:#07111e}
+.product-modal-details{padding:12px 8px;color:#e7f0fa}
+.product-modal-details h2{margin:8px 0 12px}
+.product-modal-details p,.product-modal-details li{line-height:1.7;color:#c5d4e4}
+.product-modal-details ul{padding-left:20px;margin-bottom:24px}
+body.modal-open{overflow:hidden}
+@media(max-width:700px){.product-cover img{height:210px}.product-modal{padding:10px}.product-modal-panel{grid-template-columns:1fr;gap:16px;padding:18px;max-height:94vh}.product-modal-gallery{grid-template-columns:1fr 1fr}.product-modal-gallery img{height:190px}.product-modal-details{padding:4px}.product-modal-details h2{font-size:22px}}
+
 .product-category{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#62baff;margin-bottom:8px}
 .product-info h3{margin:0 0 10px}
 .product-info p{line-height:1.6;color:#c5d4e4}
-@media(max-width:600px){.product-gallery img{height:150px}}
+@media(max-width:600px){.product-cover img{height:180px}}
 .product-card{overflow:hidden}
 .product-card .card-icon{height:180px}
 .price{font-size:19px;color:#54b4ff;font-weight:bold;margin:15px 0}
@@ -795,17 +813,17 @@ header .navlinks {
 
 <div class="catalog-content">
 <div class="grid" id="products">
-<div class="card product-card reveal" data-category="llaveros" data-categories="soportes" data-tags="boca cabj futbol xeneize azul amarillo portacelular celular personalizable equipo">
-<div class="product-gallery">
-<img src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Soporte para celular y llavero Boca Juniors abierto" loading="lazy">
-<img src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12" loading="lazy">
+<div class="card product-card reveal" role="button" tabindex="0" aria-label="Ver detalles de Llavero portacelular Boca Juniors" data-category="llaveros" data-categories="soportes" data-tags="boca cabj futbol xeneize azul amarillo portacelular celular personalizable equipo">
+<div class="product-cover">
+<img src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors" loading="lazy">
+<span class="product-view-hint">Ver producto</span>
 </div>
 <div class="product-info">
 <div class="product-category">LLAVEROS · SOPORTES</div>
 <h3>Llavero portacelular Boca Juniors</h3>
-<p>Dos funciones en un solo accesorio: llevá tu llavero con vos y usalo como soporte para apoyar el celular. Fabricado mediante impresión 3D y personalizable con los colores de tu equipo favorito.</p>
+<p>Un accesorio práctico para llevar tu pasión a todas partes.</p>
 <div class="price">$3.000</div>
-<a href="https://wa.me/5493813640546?text=Hola%2C%20quiero%20consultar%20por%20el%20llavero%20portacelular" class="btn" target="_blank" rel="noopener">Consultar producto</a>
+<span class="product-open-label">Ver detalles del producto →</span>
 </div>
 </div>
 </div>
@@ -813,6 +831,25 @@ header .navlinks {
 </div>
 </div>
 </section>
+<div class="product-modal" id="productModal" aria-hidden="true">
+<div class="product-modal-backdrop" data-modal-close></div>
+<div class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+<button class="product-modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button>
+<div class="product-modal-gallery">
+<img src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors en posición de soporte">
+<img src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12">
+</div>
+<div class="product-modal-details">
+<div class="product-category">LLAVEROS · SOPORTES · PERSONALIZADOS</div>
+<h2 id="productModalTitle">Llavero portacelular Boca Juniors</h2>
+<div class="price">$3.000</div>
+<p>La pasión por tu equipo también puede acompañarte todos los días. Este llavero portacelular combina un diseño futbolero con una función práctica: lo llevás junto a tus llaves y, cuando lo necesitás, lo desplegás para usarlo como soporte para tu celular.</p>
+<p>Está fabricado mediante impresión 3D y puede personalizarse con los colores y la identidad del equipo que elijas. Una opción original para regalar, coleccionar o llevar siempre con vos.</p>
+<ul><li>Diseño dos en uno: llavero y soporte para celular.</li><li>Personalizable con el equipo que prefieras.</li><li>Fabricado mediante impresión 3D.</li><li>Consultanos por combinaciones de colores y diseños.</li></ul>
+<a href="https://wa.me/5493813640546?text=Hola%2C%20quiero%20consultar%20por%20el%20llavero%20portacelular" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+</div>
+</div>
+</div>
 
 <section class="dark-section">
 <div class="container">
@@ -932,6 +969,36 @@ filters.forEach(button=>{
 });
 
 if(catalogSearch) catalogSearch.addEventListener('input',updateCatalog);
+
+const productModal=document.getElementById('productModal');
+const productCard=document.querySelector('#catalogo .product-card');
+const openProductModal=()=>{
+ if(!productModal) return;
+ productModal.classList.add('is-open');
+ productModal.setAttribute('aria-hidden','false');
+ document.body.classList.add('modal-open');
+ productModal.querySelector('.product-modal-close')?.focus();
+};
+const closeProductModal=()=>{
+ if(!productModal) return;
+ productModal.classList.remove('is-open');
+ productModal.setAttribute('aria-hidden','true');
+ document.body.classList.remove('modal-open');
+ productCard?.focus();
+};
+if(productCard){
+ productCard.addEventListener('click',event=>{
+  if(event.target.closest('a')) return;
+  openProductModal();
+ });
+ productCard.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal();}
+ });
+}
+productModal?.querySelectorAll('[data-modal-close]').forEach(element=>element.addEventListener('click',closeProductModal));
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&productModal?.classList.contains('is-open')) closeProductModal();
+});
 
 const processTimeline=document.getElementById('processTimeline');
 if(processTimeline){
