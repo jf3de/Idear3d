@@ -257,13 +257,19 @@ section{padding:85px 7%;scroll-margin-top:75px}
 @keyframes values-turn{0%,100%{transform:rotateY(0) rotateZ(0)}50%{transform:rotateY(180deg) rotateZ(8deg)}}
 @keyframes values-spark{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#nosotros .value{transition:none}}
-.filters{text-align:center;margin-bottom:30px}
+.catalog-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:30px;align-items:start}
+.filters{display:flex;flex-direction:column;gap:9px;padding:18px;background:rgba(7,16,29,.78);border:1px solid rgba(70,145,210,.25);border-radius:16px;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.filter-heading{font-size:12px;letter-spacing:2px;font-weight:800;color:#62baff;padding:2px 10px 8px}
 .filter{
-  background:#111c2b;border:1px solid #263c56;
-  color:white;padding:10px 17px;border-radius:25px;
-  margin:5px;cursor:pointer;
+  display:block;width:100%;text-align:left;
+  background:rgba(17,28,43,.88);border:1px solid #263c56;
+  color:white;padding:12px 14px;border-radius:9px;
+  margin:0;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
 }
-.filter.active,.filter:hover{background:var(--blue)}
+.filter.active,.filter:hover{background:var(--blue);border-color:#58b7ff;transform:translateX(3px)}
+.catalog-content{min-width:0}
+.catalog-empty{padding:45px 24px;text-align:center;color:#c5d4e4;background:rgba(7,16,29,.62);border:1px dashed rgba(98,186,255,.35);border-radius:14px}
+@media(max-width:760px){.catalog-layout{grid-template-columns:1fr;gap:18px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-heading{grid-column:1/-1}.filter{font-size:13px;padding:10px}.filter.active,.filter:hover{transform:none}}
 .product-card{overflow:hidden}
 .product-card .card-icon{height:180px}
 .price{font-size:19px;color:#54b4ff;font-weight:bold;margin:15px 0}
@@ -747,8 +753,10 @@ header .navlinks {
 <p>Explorá nuestras categorías y encontrá tu próximo producto.</p>
 </div>
 
-<div class="filters">
-<button class="filter active" data-filter="all">Todos</button>
+<div class="catalog-layout">
+<aside class="filters" aria-label="Categorías del catálogo">
+<div class="filter-heading">CATEGORÍAS</div>
+<button class="filter active" data-filter="all">Todos los productos</button>
 <button class="filter" data-filter="jarras">Jarras y choperas</button>
 <button class="filter" data-filter="llaveros">Llaveros</button>
 <button class="filter" data-filter="decoracion">Decoración</button>
@@ -756,11 +764,12 @@ header .navlinks {
 <button class="filter" data-filter="figuras">Figuras</button>
 <button class="filter" data-filter="juguetes">Juguetes</button>
 <button class="filter" data-filter="moda">Moda</button>
-<button class="filter" data-filter="accesorio">Accesorio</button>
+<button class="filter" data-filter="accesorio">Accesorios</button>
 <button class="filter" data-filter="floreros">Floreros</button>
 <button class="filter" data-filter="soportes">Soportes</button>
-</div>
+</aside>
 
+<div class="catalog-content">
 <div class="grid" id="products">
 <div class="card product-card reveal" data-category="jarras">
 <div class="card-icon">🍺</div>
@@ -790,6 +799,8 @@ header .navlinks {
 <div class="price">Consultar precio</div>
 <a href="#contacto" class="btn">Consultar producto</a>
 </div>
+</div>
+<div class="catalog-empty" id="catalogEmpty" hidden>Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.</div>
 </div>
 </div>
 </section>
@@ -859,17 +870,22 @@ navLinks.forEach(link=>{
 const initialNavLink=document.querySelector('.navlinks a[href="'+(location.hash||'#inicio')+'"]');
 if(initialNavLink) initialNavLink.classList.add('nav-selected');
 
-const filters=document.querySelectorAll('.filter');
-const products=document.querySelectorAll('.product-card');
+const filters=document.querySelectorAll('#catalogo .filter');
+const products=document.querySelectorAll('#catalogo .product-card');
+const catalogEmpty=document.getElementById('catalogEmpty');
 
 filters.forEach(button=>{
  button.addEventListener('click',()=>{
   filters.forEach(b=>b.classList.remove('active'));
   button.classList.add('active');
   const category=button.dataset.filter;
+  let visibleCount=0;
   products.forEach(product=>{
-   product.style.display=(category==='all'||product.dataset.category===category)?'block':'none';
+   const visible=category==='all'||product.dataset.category===category;
+   product.style.display=visible?'block':'none';
+   if(visible) visibleCount++;
   });
+  if(catalogEmpty) catalogEmpty.hidden=visibleCount>0;
  });
 });
 
