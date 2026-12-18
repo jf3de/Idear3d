@@ -150,7 +150,35 @@ section{padding:85px 7%;scroll-margin-top:75px}
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  background:#07111e url("foto%20mia%202.png") center 24% / cover no-repeat;
+  background:#07111e;
+}
+#nosotros .about-slideshow{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+}
+#nosotros .about-slide{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-repeat:no-repeat;
+  opacity:0;
+  animation:about-fade 12s ease-in-out infinite;
+}
+#nosotros .about-slide:first-child{
+  background-image:url("foto%20mia%202.png");
+  background-position:center 24%;
+}
+#nosotros .about-slide:last-child{
+  background-image:url("foto%202.png");
+  background-position:center center;
+  animation-delay:6s;
+}
+@keyframes about-fade{
+  0%, 5%, 45%, 55%, 95%, 100%{opacity:0}
+  15%, 40%{opacity:1}
 }
 #nosotros::before{
   content:"";
@@ -165,7 +193,8 @@ section{padding:85px 7%;scroll-margin-top:75px}
   z-index:1;
 }
 @media(max-width:700px){
-  #nosotros{background-position:56% 28%}
+  #nosotros .about-slide:first-child{background-position:56% 28%}
+  #nosotros .about-slide:last-child{background-position:center center}
 }
 .about p{color:#b6c2d2;margin-top:18px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
@@ -513,6 +542,7 @@ header .navlinks {
 </section>
 
 <section id="nosotros">
+<div class="about-slideshow" aria-hidden="true"><div class="about-slide"></div><div class="about-slide"></div></div>
 <div class="container about reveal">
 <div class="section-title">
 <div class="eyebrow">NUESTRA IDENTIDAD</div>
