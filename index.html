@@ -116,13 +116,64 @@ footer{
  section{padding:65px 6%}
  .hero{min-height:570px}
 }
+  header {
+    width: 100%;
+}
+
+header nav {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 35px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+}
+
+header .logo {
+    grid-column: 1;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+header .logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+header .navlinks {
+    grid-column: 2;
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+@media (max-width: 700px) {
+    header nav {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    header .navlinks {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
 </style>
 </head>
 <body>
 
 <header>
 <nav>
-<a href="#inicio" class="logo">IDEAR<span>3D</span></a>
+<a href="#inicio" class="logo">
+    <img src="descarga.png" alt="IDEAR 3D">
+</a>
 <div class="navlinks">
 <a href="#inicio">Inicio</a>
 <a href="#nosotros">Nosotros</a>
