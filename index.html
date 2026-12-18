@@ -837,6 +837,15 @@ header .navlinks {
 </div>
 </div>
 </div>
+<div class="card product-card reveal" role="button" tabindex="0" aria-label="Ver detalles de Llavero portacelular River Plate" data-product="river" data-category="llaveros" data-categories="soportes" data-tags="river plate millonario futbol rojo blanco portacelular celular llavero soporte">
+<div class="product-cover">
+<img src="productos/1466164a-3f73-44c9-a395-425da7898b3a.png" alt="Llavero portacelular River Plate" loading="lazy">
+</div>
+<div class="product-info">
+<h3>Llavero portacelular River Plate</h3>
+<div class="price">$3.000</div>
+</div>
+</div>
 <div class="catalog-empty" id="catalogEmpty" hidden>Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.</div>
 </div>
 </div>
@@ -846,21 +855,23 @@ header .navlinks {
 <div class="product-modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
 <button class="product-modal-close" type="button" aria-label="Cerrar" data-modal-close>×</button>
 <div class="product-modal-gallery" aria-label="Fotos del producto">
-<img class="gallery-image is-active" src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors en posición de soporte">
-<img class="gallery-image" src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors con número 12">
+<img class="gallery-image is-active" src="productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png" alt="Llavero portacelular Boca Juniors">
+<img class="gallery-image" src="productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png" alt="Llavero portacelular Boca Juniors">
 <button class="gallery-arrow gallery-prev" type="button" aria-label="Foto anterior">‹</button>
 <button class="gallery-arrow gallery-next" type="button" aria-label="Foto siguiente">›</button>
 <div class="gallery-counter" aria-live="polite">1 / 2</div>
 </div>
 <div class="product-modal-details">
-<div class="product-category">LLAVEROS · SOPORTES · PERSONALIZADOS</div>
+<div class="product-category" id="productModalCategory">LLAVEROS · SOPORTES · PERSONALIZADOS</div>
 <h2 id="productModalTitle">Llavero portacelular Boca Juniors</h2>
-<div class="price">$3.000</div>
-<div class="product-code">Código: 2659547</div>
+<div class="price" id="productModalPrice">$3.000</div>
+<div class="product-code" id="productModalCode">Código: 2659547</div>
+<div id="productModalDescription">
 <p>La pasión por tu equipo también puede acompañarte todos los días. Este llavero portacelular combina un diseño futbolero con una función práctica: lo llevás junto a tus llaves y, cuando lo necesitás, lo desplegás para usarlo como soporte para tu celular.</p>
 <p>Está fabricado mediante impresión 3D y puede personalizarse con los colores y la identidad del equipo que elijas. Una opción original para regalar, coleccionar o llevar siempre con vos.</p>
-<ul><li>Diseño dos en uno: llavero y soporte para celular.</li><li>Personalizable con el equipo que prefieras.</li><li>Fabricado mediante impresión 3D.</li><li>Consultanos por combinaciones de colores y diseños.</li></ul>
-<a href="https://wa.me/5493813640546?text=Hola%2C%20quiero%20consultar%20por%20el%20llavero%20portacelular" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+</div>
+<ul id="productModalFeatures"><li>Diseño dos en uno: llavero y soporte para celular.</li><li>Personalizable con el equipo que prefieras.</li><li>Fabricado mediante impresión 3D.</li><li>Consultanos por combinaciones de colores y diseños.</li></ul>
+<a id="productModalWhatsApp" href="https://wa.me/5493813640546?text=Hola%2C%20quiero%20consultar%20por%20el%20llavero%20portacelular" class="btn" target="_blank" rel="noopener">Consultar por WhatsApp</a>
 </div>
 </div>
 </div>
@@ -985,9 +996,39 @@ filters.forEach(button=>{
 if(catalogSearch) catalogSearch.addEventListener('input',updateCatalog);
 
 const productModal=document.getElementById('productModal');
-const productCard=document.querySelector('#catalogo .product-card');
-const galleryImages=[...(productModal?.querySelectorAll('.gallery-image')||[])];
+const productCards=[...document.querySelectorAll('#catalogo .product-card')];
+let activeProductCard=null;
+let galleryImages=[];
 let galleryIndex=0;
+const productData={
+ boca:{
+  title:'Llavero portacelular Boca Juniors',price:'$3.000',code:'2659547',category:'LLAVEROS · SOPORTES · PERSONALIZADOS',
+  images:[
+   ['productos/dfbe18cb-2b14-410e-8e59-ea947499e985.png','Llavero portacelular Boca Juniors en posición de soporte'],
+   ['productos/ef73b49f-6985-4894-8ea0-4c8e71d7cf1a.png','Llavero portacelular Boca Juniors con número 12']
+  ],
+  description:[
+   'La pasión por tu equipo también puede acompañarte todos los días. Este llavero portacelular combina un diseño futbolero con una función práctica: lo llevás junto a tus llaves y, cuando lo necesitás, lo desplegás para usarlo como soporte para tu celular.',
+   'Está fabricado mediante impresión 3D y puede personalizarse con los colores y la identidad del equipo que elijas. Una opción original para regalar, coleccionar o llevar siempre con vos.'
+  ],
+  features:['Diseño dos en uno: llavero y soporte para celular.','Personalizable con el equipo que prefieras.','Fabricado mediante impresión 3D.','Consultanos por combinaciones de colores y diseños.'],
+  message:'Hola, quiero consultar por el llavero portacelular Boca Juniors.'
+ },
+ river:{
+  title:'Llavero portacelular River Plate',price:'$3.000',code:'2659597',category:'LLAVEROS · SOPORTES',
+  images:[
+   ['productos/1466164a-3f73-44c9-a395-425da7898b3a.png','Llavero portacelular River Plate'],
+   ['productos/e08b8ebf-5524-4bf6-8736-7d489961e042.png','Llavero River Plate con argolla'],
+   ['productos/1d02aec7-c3d5-4058-b64c-169d4607c92a.png','Soporte portacelular River Plate']
+  ],
+  description:[
+   'Llevá los colores de tu equipo a todas partes. Este llavero portacelular de River Plate combina un diseño inspirado en el Millonario con una función práctica: podés llevarlo junto a tus llaves y desplegarlo para apoyar tu celular cuando lo necesites.',
+   'Está fabricado mediante impresión 3D, con detalles en rojo, blanco y negro. Una opción original para regalar o disfrutar, ideal para quienes viven su pasión por River.'
+  ],
+  features:['Diseño dos en uno: llavero y soporte para celular.','Diseño inspirado en River Plate.','Fabricado mediante impresión 3D.','Práctico para llevar y usar todos los días.'],
+  message:'Hola, quiero consultar por el llavero portacelular River Plate.'
+ }
+};
 const showGalleryImage=(index)=>{
  if(!galleryImages.length) return;
  galleryIndex=(index+galleryImages.length)%galleryImages.length;
@@ -995,11 +1036,33 @@ const showGalleryImage=(index)=>{
  const counter=productModal.querySelector('.gallery-counter');
  if(counter) counter.textContent=(galleryIndex+1)+' / '+galleryImages.length;
 };
+const loadProduct=(card)=>{
+ const data=productData[card.dataset.product||'boca'];
+ if(!data) return;
+ activeProductCard=card;
+ const gallery=productModal.querySelector('.product-modal-gallery');
+ gallery.querySelectorAll('.gallery-image').forEach(img=>img.remove());
+ data.images.forEach(([src,alt],i)=>{
+  const img=document.createElement('img');
+  img.className='gallery-image'+(i===0?' is-active':'');
+  img.src=src;img.alt=alt;
+  gallery.insertBefore(img,gallery.querySelector('.gallery-prev'));
+ });
+ galleryImages=[...gallery.querySelectorAll('.gallery-image')];
+ productModal.querySelector('#productModalCategory').textContent=data.category;
+ productModal.querySelector('#productModalTitle').textContent=data.title;
+ productModal.querySelector('#productModalPrice').textContent=data.price;
+ productModal.querySelector('#productModalCode').textContent='Código: '+data.code;
+ productModal.querySelector('#productModalDescription').innerHTML=data.description.map(p=>'<p>'+p+'</p>').join('');
+ productModal.querySelector('#productModalFeatures').innerHTML=data.features.map(item=>'<li>'+item+'</li>').join('');
+ productModal.querySelector('#productModalWhatsApp').href='https://wa.me/5493813640546?text='+encodeURIComponent(data.message);
+ showGalleryImage(0);
+};
 productModal?.querySelector('.gallery-prev')?.addEventListener('click',event=>{event.stopPropagation();showGalleryImage(galleryIndex-1);});
 productModal?.querySelector('.gallery-next')?.addEventListener('click',event=>{event.stopPropagation();showGalleryImage(galleryIndex+1);});
-const openProductModal=()=>{
+const openProductModal=(card)=>{
  if(!productModal) return;
- showGalleryImage(0);
+ loadProduct(card);
  productModal.classList.add('is-open');
  productModal.setAttribute('aria-hidden','false');
  document.body.classList.add('modal-open');
@@ -1010,17 +1073,17 @@ const closeProductModal=()=>{
  productModal.classList.remove('is-open');
  productModal.setAttribute('aria-hidden','true');
  document.body.classList.remove('modal-open');
- productCard?.focus();
+ activeProductCard?.focus();
 };
-if(productCard){
- productCard.addEventListener('click',event=>{
+productCards.forEach(card=>{
+ card.addEventListener('click',event=>{
   if(event.target.closest('a')) return;
-  openProductModal();
+  openProductModal(card);
  });
- productCard.addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal();}
+ card.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductModal(card);}
  });
-}
+});
 productModal?.querySelectorAll('[data-modal-close]').forEach(element=>element.addEventListener('click',closeProductModal));
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&productModal?.classList.contains('is-open')) closeProductModal();
