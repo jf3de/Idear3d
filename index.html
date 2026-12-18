@@ -213,14 +213,16 @@ header .navlinks {
 .hero-content {
   position: relative;
   z-index: 1;
-  width: min(100%, 1400px);
+  width: min(100%, 1500px);
+  max-width: 1500px;
   margin: 0 auto;
   text-align: left;
-  /* Alinea el bloque del banner con el inicio visual del encabezado */
-  transform: translateX(-7vw);
+  /* Lleva el texto hacia la izquierda y equilibra el espacio con la imagen */
+  transform: translateX(-9vw);
 }
 .hero-copy {
-  width: min(68%, 760px);
+  width: min(58%, 820px);
+  max-width: 820px;
   padding: 8px 0;
 }
 .hero-eyebrow {
@@ -284,8 +286,8 @@ header .navlinks {
     padding: 58px 6%;
     background-position: 58% center;
   }
-  .hero-content { transform: translateX(-4vw); }
-  .hero-copy { width: min(76%, 650px); }
+  .hero-content { width: 100%; max-width: 100%; transform: translateX(-3vw); }
+  .hero-copy { width: min(72%, 680px); }
   .hero-copy h1 { font-size: clamp(34px, 5.4vw, 50px); }
 }
 @media (max-width: 600px) {
