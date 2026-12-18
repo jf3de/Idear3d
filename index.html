@@ -137,130 +137,29 @@ footer{
 
 <main>
 
-<style>
-.hero-v2 {
-  min-height: 650px;
-  padding: 75px 7%;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 23% 50%, rgba(0,105,220,.16), transparent 43%),
-    radial-gradient(ellipse at 80% 50%, rgba(0,75,150,.13), transparent 48%),
-    #070b12;
-}
-
-.hero-v2-inner {
-  max-width: 1250px;
-  width: 100%;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  align-items: center;
-  gap: 45px;
-}
-
-.hero-v2-logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-.hero-v2-logo img {
-  width: 100%;
-  max-width: 510px;
-  height: auto;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 0 24px rgba(0,130,255,.28));
-  animation: logoEntrance 1.4s ease both;
-}
-
-.hero-v2-content {
-  animation: textEntrance 1.2s ease both;
-}
-
-.hero-v2-content h1 {
-  font-size: clamp(38px, 5vw, 65px);
-  line-height: 1.1;
-  margin: 22px 0;
-  color: #f5f8ff;
-}
-
-.hero-v2-content h1 span {
-  color: #159cff;
-  text-shadow: 0 0 28px rgba(0,140,255,.35);
-}
-
-.hero-v2-content p {
-  color: #b9c8da;
-  font-size: 17px;
-  max-width: 530px;
-  margin-bottom: 27px;
-}
-
-@keyframes logoEntrance {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes textEntrance {
-  from { opacity: 0; transform: translateX(25px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@media(max-width:800px) {
-  .hero-v2 {
-    padding: 65px 6%;
-  }
-  .hero-v2-inner {
-    grid-template-columns: 1fr;
-    gap: 15px;
-    text-align: center;
-  }
-  .hero-v2-logo img {
-    max-width: 390px;
-  }
-  .hero-v2-content p {
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-</style>
-
-<section class="hero-v2" id="inicio">
-  <div class="hero-v2-inner">
-
-    <div class="hero-v2-logo">
-      <img
-        src="Logotipo%20IDEAR%203D%20giratorio%20en%20azul%20ne%C3%B3n.gif"
-        alt="Logo animado IDEAR 3D">
+<section class="hero" id="inicio">
+  <div class="hero-content reveal">
+    <div class="eyebrow">
+      DISEÑO · INNOVACIÓN · FABRICACIÓN
     </div>
 
-    <div class="hero-v2-content">
-      <div class="eyebrow">
-        DISEÑO · INNOVACIÓN · FABRICACIÓN
-      </div>
+    <h1>
+      Transformamos <span>ideas</span> en objetos reales.
+    </h1>
 
-      <h1>
-        Transformamos <span>ideas</span> en objetos reales.
-      </h1>
+    <p>
+      Diseño, personalización e impresión 3D.
+      Creamos productos únicos para personas,
+      emprendimientos y empresas.
+    </p>
 
-      <p>
-        Diseño, personalización e impresión 3D.
-        Creamos productos únicos para personas,
-        emprendimientos y empresas.
-      </p>
+    <a href="#catalogo" class="btn">
+      EXPLORAR CATÁLOGO
+    </a>
 
-      <a href="#catalogo" class="btn">
-        EXPLORAR CATÁLOGO
-      </a>
-
-      <a href="#servicios" class="btn btn-outline">
-        CONOCER SERVICIOS
-      </a>
-    </div>
-
+    <a href="#servicios" class="btn btn-outline">
+      CONOCER SERVICIOS
+    </a>
   </div>
 </section>
 
