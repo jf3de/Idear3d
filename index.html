@@ -146,6 +146,27 @@ section{padding:85px 7%;scroll-margin-top:75px}
   #servicios .services-bg-video{display:none}
 }
 .about{max-width:800px;margin:auto;text-align:center}
+#nosotros{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#07111e url("foto%20mia.jfif") center 38% / cover no-repeat;
+}
+#nosotros::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(115deg,rgba(4,10,19,.82),rgba(5,13,25,.72) 52%,rgba(4,10,19,.82));
+  pointer-events:none;
+}
+#nosotros > .container{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px){
+  #nosotros{background-position:56% center}
+}
 .about p{color:#b6c2d2;margin-top:18px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
 .value{padding:25px;border:1px solid #203047;border-radius:10px;text-align:center}
