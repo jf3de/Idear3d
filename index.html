@@ -166,109 +166,69 @@ header .navlinks {
     }
 }
   
-/* BANNER PRINCIPAL IDEAR 3D - integrado al diseño del sitio */
+/* BANNER PRINCIPAL IDEAR 3D */
 .hero-banner {
-  position: relative;
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  padding: 78px 6%;
   overflow: hidden;
-  min-height: 570px;
-  padding: 76px 6%;
-  background:
-    radial-gradient(ellipse at 78% 48%, rgba(7,60,112,.48) 0%, rgba(16,27,44,.45) 34%, transparent 68%),
-    var(--bg);
+  background: var(--bg);
 }
 .hero-inner {
+  width: 100%;
   max-width: 1250px;
-  min-height: 418px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  align-items: center;
-  gap: 26px;
 }
 .hero-copy {
-  position: relative;
-  z-index: 2;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+  text-align: center;
 }
 .hero-copy .eyebrow {
   display: inline-block;
   color: #55caff;
   letter-spacing: 2px;
-  font-size: 13px;
-  border: 1px solid rgba(32,190,255,.65);
+  font-size: 12px;
+  border: 1px solid rgba(32,190,255,.55);
   border-radius: 30px;
   padding: 8px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 .hero-copy h1 {
-  max-width: 690px;
-  font-size: clamp(36px, 4.2vw, 59px);
+  font-size: clamp(38px, 5vw, 66px);
   line-height: 1.08;
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-weight: 800;
   letter-spacing: -1.5px;
 }
-.hero-copy h1 span {
-  color: #20aaff;
-}
+.hero-copy h1 span { color: var(--blue); }
 .hero-copy .hero-lead {
-  max-width: 590px;
   color: #e1eaf6;
   font-size: clamp(20px, 2vw, 27px);
-  line-height: 1.3;
-  margin: 0 0 14px;
+  line-height: 1.35;
+  margin: 0 0 12px;
 }
 .hero-copy .hero-description {
-  max-width: 530px;
-  color: #aebed1;
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: var(--muted);
   font-size: 16px;
-  margin: 0 0 25px;
 }
 .hero-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
 }
-.hero-actions .btn {
-  margin: 0;
-}
-.hero-visual {
-  position: relative;
-  height: 430px;
-  min-width: 0;
-  overflow: hidden;
-  background: transparent;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 17%, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 17%, #000 100%);
-}
-.hero-visual img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
-  filter: drop-shadow(0 18px 28px rgba(0,130,255,.16));
-}
-@media (max-width: 850px) {
-  .hero-banner { padding: 62px 6%; }
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .hero-visual {
-    height: 300px;
-    max-width: 650px;
-    width: 100%;
-    margin: -4px auto 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
-  }
-}
+.hero-actions .btn { margin: 0; }
 @media (max-width: 550px) {
-  .hero-banner { min-height: auto; padding: 48px 6% 35px; }
+  .hero-banner { min-height: 440px; padding: 58px 6%; }
   .hero-copy h1 { font-size: clamp(34px, 9vw, 46px); }
   .hero-copy .eyebrow { font-size: 10px; letter-spacing: 1.4px; }
-  .hero-copy .hero-lead { font-size: 20px; }
-  .hero-visual { height: 235px; }
+  .hero-copy .hero-lead { font-size: 19px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .hero-actions .btn { text-align: center; }
 }
@@ -305,9 +265,6 @@ header .navlinks {
         <a href="#catalogo" class="btn">EXPLORAR CATÁLOGO →</a>
         <a href="#servicios" class="btn btn-outline">CONOCER SERVICIOS →</a>
       </div>
-    </div>
-    <div class="hero-visual">
-      <img src="banner%20prueba.png" alt="Impresora 3D fabricando una pieza junto a objetos impresos en 3D">
     </div>
   </div>
 </section>
