@@ -89,6 +89,21 @@ section{padding:85px 7%;scroll-margin-top:75px}
   stroke-linecap:round;stroke-linejoin:round;
   filter:drop-shadow(0 0 12px rgba(35,150,255,.32));
 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #servicios .card-icon svg{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+  #servicios .card:hover .card-icon svg{filter:drop-shadow(0 0 18px rgba(35,150,255,.62))}
+  #servicios .card:nth-child(1):hover .card-icon svg{transform:rotate(-9deg) translate(3px,-3px) scale(1.08)}
+  #servicios .card:nth-child(2):hover .card-icon svg{transform:scale(1.06)}
+  #servicios .card:nth-child(2):hover .printer-head{animation:print-head-move .8s ease-in-out infinite alternate}
+  #servicios .card:nth-child(2):hover .printer-bed{animation:print-bed-pulse .8s ease-in-out infinite alternate}
+  #servicios .card:nth-child(3):hover .card-icon svg{transform:perspective(160px) rotateY(22deg) rotate(-5deg) scale(1.08)}
+}
+#servicios .printer-head,#servicios .printer-bed{transform-box:fill-box}
+@keyframes print-head-move{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes print-bed-pulse{from{transform:translateY(0)}to{transform:translateY(1.5px)}}
+@media(prefers-reduced-motion:reduce){
+  #servicios .card-icon svg{transition:none}
+}
 .dark-section{background:#0c1420}
 #servicios{
   position:relative;
@@ -421,7 +436,15 @@ header .navlinks {
 <p>Desarrollo de ideas y objetos adaptados a cada cliente.</p>
 </div>
 <div class="card reveal">
-<div class="card-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 8h40v12H12zM8 20h48v34H8z"/><path d="M18 54V42h28v12M24 8v12m16-12v12M24 29h16M32 29v9m-8 0h16M27 42v-4h10v4"/></svg></div>
+<div class="card-icon" aria-hidden="true"><svg viewBox="0 0 64 64" class="printer-3d-icon">
+<path d="M13 56V9h38v47M13 9h38M9 56h46" />
+<path d="M17 15h30M17 15v35M47 15v35" opacity=".65"/>
+<path d="M19 20h26" />
+<g class="printer-head"><path d="M27 17h10v9H27zM29 26h6l-2 5h-2z"/><path d="M30 31h4l-2 3z"/></g>
+<g class="printer-bed"><path d="M19 43h26l-3 4H22zM22 47v3m20-3v3"/></g>
+<path d="M19 53h26M23 11h18" opacity=".7"/>
+<circle cx="45" cy="12" r="4"/><path d="M45 8v8" opacity=".65"/>
+</svg></div>
 <h3>Impresión 3D</h3>
 <p>Fabricación de objetos mediante tecnología de impresión 3D.</p>
 </div>
