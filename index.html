@@ -166,71 +166,71 @@ header .navlinks {
     }
 }
   
-/* BANNER PRINCIPAL IDEAR 3D */
+/* BANNER PRINCIPAL IDEAR 3D — imagen completa integrada al fondo */
 .hero-banner {
   width: 100%;
-  min-height: 500px;
-  display: flex;
-  align-items: center;
-  padding: 78px 6%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   background: var(--bg);
+  scroll-margin-top: 75px;
 }
-.hero-inner {
+.hero-image-wrap {
+  position: relative;
   width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
+  margin: 0;
+  line-height: 0;
+  background: var(--bg);
 }
-.hero-copy {
+.hero-image {
+  display: block;
   width: 100%;
-  max-width: 950px;
-  margin: 0 auto;
-  text-align: center;
+  height: auto;
+  object-fit: contain;
 }
-.hero-copy .eyebrow {
-  display: inline-block;
-  color: #55caff;
-  letter-spacing: 2px;
-  font-size: 12px;
-  border: 1px solid rgba(32,190,255,.55);
-  border-radius: 30px;
-  padding: 8px 16px;
-  margin-bottom: 22px;
+/* Suaviza los extremos para que el banner se funda con el fondo general */
+.hero-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--bg) 0%,
+    rgba(7,11,18,.72) 1.2%,
+    transparent 3.2%,
+    transparent 96.8%,
+    rgba(7,11,18,.72) 98.8%,
+    var(--bg) 100%
+  );
 }
-.hero-copy h1 {
-  font-size: clamp(38px, 5vw, 66px);
-  line-height: 1.08;
-  margin: 0 0 18px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
+/* Zonas transparentes alineadas con los botones que ya están dibujados en la imagen */
+.hero-hotspot {
+  position: absolute;
+  z-index: 2;
+  top: 78.2%;
+  height: 10.2%;
+  display: block;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.hero-copy h1 span { color: var(--blue); }
-.hero-copy .hero-lead {
-  color: #e1eaf6;
-  font-size: clamp(20px, 2vw, 27px);
-  line-height: 1.35;
-  margin: 0 0 12px;
+.hero-hotspot-catalogo {
+  left: 3.1%;
+  width: 22.7%;
 }
-.hero-copy .hero-description {
-  max-width: 650px;
-  margin: 0 auto 28px;
-  color: var(--muted);
-  font-size: 16px;
+.hero-hotspot-servicios {
+  left: 27%;
+  width: 23.4%;
 }
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+.hero-hotspot:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
-.hero-actions .btn { margin: 0; }
-@media (max-width: 550px) {
-  .hero-banner { min-height: 440px; padding: 58px 6%; }
-  .hero-copy h1 { font-size: clamp(34px, 9vw, 46px); }
-  .hero-copy .eyebrow { font-size: 10px; letter-spacing: 1.4px; }
-  .hero-copy .hero-lead { font-size: 19px; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
-  .hero-actions .btn { text-align: center; }
+@media (max-width: 700px) {
+  .hero-image-wrap { overflow: hidden; }
+  .hero-hotspot { border-radius: 8px; }
 }
 
 </style>
@@ -254,18 +254,16 @@ header .navlinks {
 
 <main>
 
-<section class="hero-banner" id="inicio">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow">DISEÑO · INNOVACIÓN · FABRICACIÓN</div>
-      <h1>Tus ideas no tienen límites,<br><span>nosotros le damos forma.</span></h1>
-      <p class="hero-lead">Y nuestras impresoras 3D lo hacen realidad.</p>
-      <p class="hero-description">Diseño, personalización e impresión 3D. Creamos productos únicos, funcionales y a tu medida.</p>
-      <div class="hero-actions">
-        <a href="#catalogo" class="btn">EXPLORAR CATÁLOGO →</a>
-        <a href="#servicios" class="btn btn-outline">CONOCER SERVICIOS →</a>
-      </div>
-    </div>
+<section class="hero-banner" id="inicio" aria-label="Banner principal IDEAR 3D">
+  <div class="hero-image-wrap">
+    <img
+      src="banner%20prueba.png"
+      alt="IDEAR 3D: Tus ideas no tienen límites, nosotros le damos forma y nuestras impresoras 3D lo hacen realidad."
+      class="hero-image"
+      fetchpriority="high"
+    >
+    <a href="#catalogo" class="hero-hotspot hero-hotspot-catalogo" aria-label="Explorar catálogo"></a>
+    <a href="#servicios" class="hero-hotspot hero-hotspot-servicios" aria-label="Conocer servicios"></a>
   </div>
 </section>
 
