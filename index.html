@@ -92,13 +92,20 @@ section{padding:85px 7%;scroll-margin-top:75px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   #servicios .card-icon svg{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
   #servicios .card:hover .card-icon svg{filter:drop-shadow(0 0 18px rgba(35,150,255,.62))}
-  #servicios .card:nth-child(1):hover .card-icon svg{transform:rotate(-9deg) translate(3px,-3px) scale(1.08)}
-  #servicios .card:nth-child(2):hover .card-icon svg{transform:scale(1.06)}
+  #servicios .card:nth-child(1):hover .pencil-body{transform-box:fill-box;transform-origin:20% 78%;animation:pencil-writing .42s ease-in-out infinite alternate}
+  #servicios .card:nth-child(1):hover .writing-trail{animation:writing-draw 1.15s ease-in-out infinite;opacity:1}
+  #servicios .card:nth-child(2):hover .card-icon svg{transform:scale(1.04)}
   #servicios .card:nth-child(2):hover .printer-head{animation:print-head-move .8s ease-in-out infinite alternate}
   #servicios .card:nth-child(2):hover .printer-bed{animation:print-bed-pulse .8s ease-in-out infinite alternate}
-  #servicios .card:nth-child(3):hover .card-icon svg{transform:perspective(160px) rotateY(22deg) rotate(-5deg) scale(1.08)}
+  #servicios .card:nth-child(3) .card-icon{perspective:500px}
+  #servicios .card:nth-child(3):hover .card-icon svg{animation:cube-turn 1.7s cubic-bezier(.45,.05,.55,.95) infinite}
 }
+#servicios .writing-trail{fill:none;stroke:#45adff;stroke-width:2;stroke-linecap:round;stroke-dasharray:38;stroke-dashoffset:38;opacity:0}
+#servicios .pencil-body{transform-box:fill-box;transition:transform .2s ease}
 #servicios .printer-head,#servicios .printer-bed{transform-box:fill-box}
+@keyframes pencil-writing{from{transform:translate(0,0) rotate(-2deg)}to{transform:translate(2px,-1px) rotate(2deg)}}
+@keyframes writing-draw{0%{stroke-dashoffset:38;opacity:0}18%{opacity:1}75%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes cube-turn{0%{transform:rotateX(0deg) rotateY(-18deg) translateY(0) scale(1)}50%{transform:rotateX(16deg) rotateY(162deg) translateY(-5px) scale(1.08)}100%{transform:rotateX(0deg) rotateY(342deg) translateY(0) scale(1)}}
 @keyframes print-head-move{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
 @keyframes print-bed-pulse{from{transform:translateY(0)}to{transform:translateY(1.5px)}}
 @media(prefers-reduced-motion:reduce){
@@ -431,7 +438,7 @@ header .navlinks {
 </div>
 <div class="grid">
 <div class="card reveal">
-<div class="card-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="m13 45 3-11L43 7a6 6 0 0 1 9 9L25 43l-12 2Z"/><path d="m36 14 14 14M16 34l14 14M10 54h44"/></svg></div>
+<div class="card-icon" aria-hidden="true"><svg viewBox="0 0 64 64" class="pencil-writing-icon"><path class="writing-trail" d="M7 54c3-4 6-4 9 0s6 4 9 0 6-4 9 0"/><g class="pencil-body"><path d="m13 45 3-11L43 7a6 6 0 0 1 9 9L25 43l-12 2Z"/><path d="m36 14 14 14M16 34l14 14M10 54h44"/></g></svg></div>
 <h3>Diseño personalizado</h3>
 <p>Desarrollo de ideas y objetos adaptados a cada cliente.</p>
 </div>
