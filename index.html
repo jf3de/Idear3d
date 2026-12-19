@@ -1301,7 +1301,8 @@ const loadProduct=(card)=>{
  productModal.querySelector('#productModalCode').textContent='Código: '+data.code;
  productModal.querySelector('#productModalDescription').innerHTML=data.description.map(p=>'<p>'+p+'</p>').join('');
  productModal.querySelector('#productModalFeatures').innerHTML=data.features.map(item=>'<li>'+item+'</li>').join('');
- productModal.querySelector('#productModalWhatsApp').href='https://wa.me/5493813640546?text='+encodeURIComponent(data.message);
+ const whatsappMessage='Hola! Quisiera consultar por este producto de IDEAR 3D:\nProducto: '+data.title+'\nCódigo: '+data.code+'\n¿Me podrías brindar más información?';
+ productModal.querySelector('#productModalWhatsApp').href='https://wa.me/5493813640546?text='+encodeURIComponent(whatsappMessage);
  showGalleryImage(0);
 };
 productModal?.querySelector('.gallery-prev')?.addEventListener('click',event=>{event.stopPropagation();showGalleryImage(galleryIndex-1);});
