@@ -1013,12 +1013,12 @@ const catalogSearch=document.getElementById('catalogSearch');
 let activeCategory='all';
 
 const normalizeCatalogText=value=>String(value||'')
- .normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')
- .toLocaleLowerCase('es');
+ .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .toLowerCase();
 
 const updateCatalog=()=>{
  const query=normalizeCatalogText(catalogSearch?.value).trim();
- const terms=query.split(/\\s+/).filter(Boolean);
+ const terms=query.split(/\s+/).filter(Boolean);
  let visibleCount=0;
 
  products.forEach(product=>{
