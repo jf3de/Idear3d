@@ -276,7 +276,7 @@ section{padding:85px 7%;scroll-margin-top:75px}
 }
 .filter.active,.filter:hover{background:var(--blue);border-color:#58b7ff;transform:translateX(3px)}
 .catalog-content{min-width:0}
-.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 4px}
+.catalog-pagination{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 4px}
 .catalog-page-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(98,186,255,.55);background:linear-gradient(145deg,#0878d8,#0752a0);color:#fff;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 0 16px rgba(0,132,255,.22);transition:transform .2s,opacity .2s,box-shadow .2s}
 .catalog-page-arrow:hover:not(:disabled){transform:translateX(3px);box-shadow:0 0 22px rgba(0,150,255,.5)}
 #catalogPrev:hover:not(:disabled){transform:translateX(-3px)}
@@ -935,11 +935,12 @@ header .navlinks {
 <div class="price">$4.000</div>
 </div>
 </div>
-</div>
+
 <div class="catalog-pagination" id="catalogPagination" aria-label="Paginación del catálogo">
 <button class="catalog-page-arrow" id="catalogPrev" type="button" aria-label="Productos anteriores" title="Productos anteriores" disabled>←</button>
 <span class="catalog-page-status" id="catalogPageStatus" aria-live="polite">1 / 1</span>
 <button class="catalog-page-arrow" id="catalogNext" type="button" aria-label="Más productos" title="Más productos">→</button>
+</div>
 </div>
 <div class="catalog-empty" id="catalogEmpty" hidden>Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.</div>
 </div>
@@ -1073,7 +1074,11 @@ const updateCatalog=()=>{
  currentPage=Math.min(currentPage,totalPages-1);
  const first=currentPage*productsPerPage;
  const pageProducts=new Set(matchingProducts.slice(first,first+productsPerPage));
- products.forEach(product=>{product.style.display=pageProducts.has(product)?'flex':'none';});
+ products.forEach(product=>{
+  const isOnPage=pageProducts.has(product);
+  product.style.display=isOnPage?'flex':'none';
+  if(isOnPage) product.classList.add('visible');
+ });
  if(catalogEmpty){
   catalogEmpty.hidden=matchingProducts.length>0;
   catalogEmpty.textContent=query
