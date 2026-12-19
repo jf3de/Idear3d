@@ -276,6 +276,13 @@ section{padding:85px 7%;scroll-margin-top:75px}
 }
 .filter.active,.filter:hover{background:var(--blue);border-color:#58b7ff;transform:translateX(3px)}
 .catalog-content{min-width:0}
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px auto 4px}
+.catalog-page-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(98,186,255,.55);background:linear-gradient(145deg,#0878d8,#0752a0);color:#fff;font-size:25px;line-height:1;cursor:pointer;box-shadow:0 0 16px rgba(0,132,255,.22);transition:transform .2s,opacity .2s,box-shadow .2s}
+.catalog-page-arrow:hover:not(:disabled){transform:translateX(3px);box-shadow:0 0 22px rgba(0,150,255,.5)}
+#catalogPrev:hover:not(:disabled){transform:translateX(-3px)}
+.catalog-page-arrow:disabled{opacity:.28;cursor:default;box-shadow:none}
+.catalog-page-status{min-width:42px;text-align:center;color:#a9c9e8;font-size:13px;font-weight:700;letter-spacing:.08em}
+.catalog-pagination[hidden]{display:none!important}
 .catalog-empty{padding:45px 24px;text-align:center;color:#c5d4e4;background:rgba(7,16,29,.62);border:1px dashed rgba(98,186,255,.35);border-radius:14px}
 @media(max-width:760px){.catalog-layout{grid-template-columns:1fr;gap:18px}.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filter-heading{grid-column:1/-1}.filter{font-size:13px;padding:10px}.filter.active,.filter:hover{transform:none}}
 .product-cover{position:relative;padding:10px;cursor:pointer}
@@ -921,6 +928,11 @@ header .navlinks {
 </div>
 </div>
 </div>
+<div class="catalog-pagination" id="catalogPagination" aria-label="Paginación del catálogo">
+<button class="catalog-page-arrow" id="catalogPrev" type="button" aria-label="Productos anteriores" title="Productos anteriores" disabled>←</button>
+<span class="catalog-page-status" id="catalogPageStatus" aria-live="polite">1 / 1</span>
+<button class="catalog-page-arrow" id="catalogNext" type="button" aria-label="Más productos" title="Más productos">→</button>
+</div>
 <div class="catalog-empty" id="catalogEmpty" hidden>Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.</div>
 </div>
 </div>
@@ -1017,9 +1029,15 @@ const initialNavLink=document.querySelector('.navlinks a[href="'+(location.hash|
 if(initialNavLink) initialNavLink.classList.add('nav-selected');
 
 const filters=document.querySelectorAll('#catalogo .filter');
-const products=document.querySelectorAll('#catalogo .product-card');
+const products=[...document.querySelectorAll('#catalogo .product-card')];
 const catalogEmpty=document.getElementById('catalogEmpty');
 const catalogSearch=document.getElementById('catalogSearch');
+const catalogPagination=document.getElementById('catalogPagination');
+const catalogPrev=document.getElementById('catalogPrev');
+const catalogNext=document.getElementById('catalogNext');
+const catalogPageStatus=document.getElementById('catalogPageStatus');
+const productsPerPage=9;
+let currentPage=0;
 let activeCategory='all';
 
 const normalizeCatalogText=value=>String(value||'')
@@ -1029,11 +1047,7 @@ const normalizeCatalogText=value=>String(value||'')
 const updateCatalog=()=>{
  const query=normalizeCatalogText(catalogSearch?.value).trim();
  const terms=query.split(/\s+/).filter(Boolean);
- let visibleCount=0;
-
- products.forEach(product=>{
-  // Un producto puede pertenecer a varias categorías sin duplicar su ficha.
-  // data-category conserva la categoría principal; data-categories suma todas las categorías asociadas.
+ const matchingProducts=products.filter(product=>{
   const assignedCategories=[
    product.dataset.category,
    ...(product.dataset.categories||'').split(',')
@@ -1045,30 +1059,52 @@ const updateCatalog=()=>{
    product.dataset.tags,
    product.dataset.search
   ].join(' '));
-  const searchMatch=terms.every(term=>searchableText.includes(term));
-  const visible=categoryMatch&&searchMatch;
-  product.style.display=visible?'block':'none';
-  if(visible) visibleCount++;
+  return categoryMatch&&terms.every(term=>searchableText.includes(term));
  });
-
+ const totalPages=Math.max(1,Math.ceil(matchingProducts.length/productsPerPage));
+ currentPage=Math.min(currentPage,totalPages-1);
+ const first=currentPage*productsPerPage;
+ const pageProducts=new Set(matchingProducts.slice(first,first+productsPerPage));
+ products.forEach(product=>{product.style.display=pageProducts.has(product)?'flex':'none';});
  if(catalogEmpty){
-  catalogEmpty.hidden=visibleCount>0;
+  catalogEmpty.hidden=matchingProducts.length>0;
   catalogEmpty.textContent=query
    ? 'No encontramos productos con esa búsqueda en esta categoría. Probá con otras palabras o elegí “Todos los productos”.'
    : 'Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.';
  }
+ if(catalogPagination){
+  catalogPagination.hidden=matchingProducts.length<=productsPerPage;
+  catalogPageStatus.textContent=(currentPage+1)+' / '+totalPages;
+  catalogPrev.disabled=currentPage===0;
+  catalogNext.disabled=currentPage>=totalPages-1;
+ }
 };
+
+catalogPrev?.addEventListener('click',()=>{
+ if(currentPage>0){currentPage--;updateCatalog();}
+});
+catalogNext?.addEventListener('click',()=>{
+ currentPage++;
+ updateCatalog();
+ const grid=document.getElementById('products');
+ if(grid) grid.scrollIntoView({behavior:'smooth',block:'start'});
+});
 
 filters.forEach(button=>{
  button.addEventListener('click',()=>{
   filters.forEach(b=>b.classList.remove('active'));
   button.classList.add('active');
   activeCategory=button.dataset.filter;
+  currentPage=0;
   updateCatalog();
  });
 });
 
-if(catalogSearch) catalogSearch.addEventListener('input',updateCatalog);
+if(catalogSearch) catalogSearch.addEventListener('input',()=>{
+ currentPage=0;
+ updateCatalog();
+});
+updateCatalog();
 
 const productModal=document.getElementById('productModal');
 const productCards=[...document.querySelectorAll('#catalogo .product-card')];
