@@ -823,6 +823,7 @@ header .navlinks {
 <button class="filter" data-filter="jarras">Jarras y choperas</button>
 <button class="filter" data-filter="sanmartin">San Martín</button>
 <button class="filter" data-filter="llaveros">Llaveros</button>
+<button class="filter" data-filter="gamer">Gamer</button>
 <button class="filter" data-filter="riverplate">River Plate</button>
 <button class="filter" data-filter="bocajuniors">Boca Juniors</button>
 <button class="filter" data-filter="independiente">Independiente</button>
@@ -1009,6 +1010,16 @@ header .navlinks {
 <div class="product-info">
 <h3>Jarra Boca Juniors</h3>
 <div class="price">$20.000</div>
+</div>
+</div>
+
+<div class="card product-card reveal" role="button" tabindex="0" aria-label="Ver detalles de Llavero gamer" data-product="llaveroGamer" data-category="llaveros" data-categories="gamer" data-tags="llavero gamer gaming videojuegos playstation xbox nintendo steam epic games consola pc">
+<div class="product-cover">
+<img src="productos/consola1.png" alt="Llavero gamer con diseños de plataformas de videojuegos" loading="lazy">
+</div>
+<div class="product-info">
+<h3>Llavero gamer</h3>
+<div class="price">$2.000</div>
 </div>
 </div>
 
@@ -1446,6 +1457,21 @@ const productData={
   features:['Personalizalo con el nombre que quieras.','Elegí la combinación de colores.','Diseño con letras en relieve.','Fabricado mediante impresión 3D.'],
   message:'Hola, quiero consultar por el llavero con nombre personalizado.'
  },
+ llaveroGamer:{
+  title:'Llavero gamer',price:'$2.000',code:'1201559',category:'LLAVEROS · GAMER',
+  images:[
+   ['productos/consola1.png','Llaveros gamer con diseños de plataformas de videojuegos vista principal'],
+   ['productos/consola2.png','Llaveros gamer con diseños de plataformas de videojuegos vista alternativa'],
+   ['productos/consola3.png','Llaveros gamer con diseños de plataformas de videojuegos detalle']
+  ],
+  description:[
+   'Llevá tu pasión por los videojuegos a todas partes con estos llaveros gamer. Elegí entre diseños inspirados en PlayStation, Xbox, Nintendo, Steam y Epic Games.',
+   'Fabricados mediante impresión 3D, son un accesorio ideal para tus llaves o para regalarle a alguien que disfruta del mundo gaming.'
+  ],
+  features:['Diseños inspirados en plataformas y marcas gamer.','Modelos de PlayStation, Xbox, Nintendo, Steam y Epic Games.','Fabricados mediante impresión 3D.','Consultanos por disponibilidad.'],
+  message:'Hola, quiero consultar por el llavero gamer.'
+ },
+
 };
 const showGalleryImage=(index)=>{
  if(!galleryImages.length) return;
