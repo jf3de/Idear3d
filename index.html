@@ -2687,10 +2687,13 @@ const updateCatalog=()=>{
    return Number(isArgentina(b))-Number(isArgentina(a));
   });
  }
+ const showAllPortaSahumerios=activeCategory==='porta-sahumerios';
  const totalPages=Math.max(1,Math.ceil(matchingProducts.length/productsPerPage));
  currentPage=Math.min(currentPage,totalPages-1);
  const first=currentPage*productsPerPage;
- const pageProducts=new Set(matchingProducts.slice(first,first+productsPerPage));
+ const pageProducts=new Set(showAllPortaSahumerios
+  ? matchingProducts
+  : matchingProducts.slice(first,first+productsPerPage));
  products.forEach(product=>{
   const isOnPage=pageProducts.has(product);
   product.style.display=isOnPage?'flex':'none';
@@ -2703,7 +2706,7 @@ const updateCatalog=()=>{
    : 'Estamos preparando productos para esta categoría. Muy pronto vas a encontrar novedades.';
  }
  if(catalogPagination){
-  catalogPagination.hidden=matchingProducts.length<=productsPerPage;
+  catalogPagination.hidden=showAllPortaSahumerios||matchingProducts.length<=productsPerPage;
   catalogPageStatus.textContent=(currentPage+1)+' / '+totalPages;
   catalogPrev.disabled=currentPage===0;
   catalogNext.disabled=currentPage>=totalPages-1;
