@@ -2355,6 +2355,15 @@ const updateCatalog=()=>{
   ].join(' '));
   return categoryMatch&&terms.every(term=>searchableText.includes(term));
  });
+ if(activeCategory==='cuadros'){
+  matchingProducts.sort((a,b)=>{
+   const isArgentina=product=>[
+    product.dataset.category,
+    ...(product.dataset.categories||'').split(',')
+   ].some(category=>normalizeCatalogText(category.trim()).includes('argentina'));
+   return Number(isArgentina(b))-Number(isArgentina(a));
+  });
+ }
  const totalPages=Math.max(1,Math.ceil(matchingProducts.length/productsPerPage));
  currentPage=Math.min(currentPage,totalPages-1);
  const first=currentPage*productsPerPage;
