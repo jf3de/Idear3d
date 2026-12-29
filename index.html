@@ -294,6 +294,7 @@ section{padding:85px 7%;scroll-margin-top:75px}
 .product-code{margin:0 0 16px;color:#9db4cc;font-size:13px;letter-spacing:.04em;}
 .product-info .price{text-align:center;}
 #catalogo #products .product-card{aspect-ratio:1/1;min-width:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+#catalogo #products .product-card[hidden]{display:none!important}
 #catalogo #products .product-cover{flex:1 1 auto;min-height:0;padding:0;overflow:hidden}
 #catalogo #products .product-cover img{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:0}
 #catalogo #products .product-info{flex:0 0 auto;padding:10px 12px 12px;text-align:center}
@@ -2863,6 +2864,7 @@ const updateCatalog=()=>{
  const pageProducts=new Set(matchingProducts.slice(first,first+productsPerPage));
  products.forEach(product=>{
   const isOnPage=pageProducts.has(product);
+  product.hidden=!isOnPage;
   product.style.display=isOnPage?'flex':'none';
   if(isOnPage) product.classList.add('visible');
  });
