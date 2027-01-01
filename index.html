@@ -497,17 +497,57 @@ header .navlinks {
   background-color: var(--bg);
   background-image:
     linear-gradient(90deg, rgba(7,11,18,.16) 0%, rgba(7,11,18,.08) 42%, transparent 68%),
-    linear-gradient(180deg, rgba(7,11,18,.12), transparent 18%, transparent 82%, rgba(7,11,18,.32)),
-    url("banner-idear3d-fondo.png");
+    linear-gradient(180deg, rgba(7,11,18,.12), transparent 18%, transparent 82%, rgba(7,11,18,.32));
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
 }
+/* Carrusel de portada: 4 segundos por banner, con desplazamiento horizontal */
+.hero-banner { overflow: hidden; }
+.hero-slide {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  will-change: transform;
+}
+.hero-slide-one {
+  background-image: url("banner-idear3d-fondo.png");
+  animation: heroSlideOne 8s infinite;
+}
+.hero-slide-two {
+  background-image: url("BANNER2.png");
+  transform: translateX(100%);
+  animation: heroSlideTwo 8s infinite;
+}
+@keyframes heroSlideOne {
+  0%, 45% { transform: translateX(0); }
+  50%, 95% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+@keyframes heroSlideTwo {
+  0%, 45% { transform: translateX(100%); }
+  50%, 95% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+@media (max-width: 900px) {
+  .hero-slide { background-position: 58% center; }
+}
+@media (max-width: 600px) {
+  .hero-slide { background-size: auto 100%; background-position: 66% bottom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none !important; transform: none !important; }
+  .hero-slide-two { display: none; }
+}
+
 .hero-banner::before,
 .hero-banner::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
   inset: 0;
 }
@@ -529,7 +569,7 @@ header .navlinks {
 }
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(100%, 1400px);
   max-width: 1400px;
   box-sizing: border-box;
@@ -728,6 +768,8 @@ header .navlinks {
 <main>
 
 <section class="hero-banner" id="inicio" aria-label="Banner principal IDEAR 3D">
+  <div class="hero-slide hero-slide-one" aria-hidden="true"></div>
+  <div class="hero-slide hero-slide-two" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="hero-copy">
       <div class="hero-eyebrow">DISEÑO · INNOVACIÓN · FABRICACIÓN</div>
