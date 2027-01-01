@@ -488,7 +488,8 @@ header .navlinks {
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-height: clamp(440px, 33.4vw, 650px);
+  height: clamp(320px, 25vw, 500px);
+  min-height: 0;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -510,7 +511,7 @@ header .navlinks {
   inset: 0;
   background-repeat: no-repeat;
   background-position: center center;
-  background-size: cover;
+  background-size: 100% 100%;
   will-change: transform;
 }
 .hero-slide-one {
@@ -532,11 +533,17 @@ header .navlinks {
   50%, 95% { transform: translateX(0); }
   100% { transform: translateX(100%); }
 }
+@keyframes heroContentVisibility {
+  0%, 45% { opacity: 1; visibility: visible; }
+  50%, 95% { opacity: 0; visibility: hidden; }
+  100% { opacity: 1; visibility: visible; }
+}
+.hero-content { animation: heroContentVisibility 8s infinite; }
 @media (max-width: 900px) {
   .hero-slide { background-position: 58% center; }
 }
 @media (max-width: 600px) {
-  .hero-slide { background-size: auto 100%; background-position: 66% bottom; }
+  .hero-slide { background-size: 100% 100%; background-position: center center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { animation: none !important; transform: none !important; }
@@ -641,7 +648,8 @@ header .navlinks {
 }
 @media (max-width: 900px) {
   .hero-banner {
-    min-height: 500px;
+    height: clamp(320px, 38vw, 430px);
+    min-height: 0;
     padding: 58px 6%;
     background-position: 58% center;
   }
@@ -651,7 +659,8 @@ header .navlinks {
 }
 @media (max-width: 600px) {
   .hero-banner {
-    min-height: 690px;
+    height: 420px;
+    min-height: 0;
     align-items: flex-start;
     padding: 52px 6% 300px;
     background-size: auto 100%;
@@ -701,7 +710,7 @@ header .navlinks {
   .section-title h2 { font-size:clamp(27px,7vw,32px); line-height:1.18; }
   .section-title p { max-width:38ch; margin:12px auto 0; font-size:15px; line-height:1.65; }
   .eyebrow { font-size:10px; letter-spacing:2.8px; }
-  .hero-banner { min-height:640px; padding:42px 22px 260px; align-items:flex-start; background-size:auto 100%; background-position:63% bottom; }
+  .hero-banner { height:420px; min-height:0; padding:42px 22px 180px; align-items:flex-start; background-size:100% 100%; background-position:center center; }
   .hero-content { width:100%; padding:0; }
   .hero-copy { width:100%; max-width:440px; }
   .hero-copy h1 { font-size:clamp(34px,9vw,42px); line-height:1.08; margin:17px 0 12px; }
