@@ -511,7 +511,8 @@ header .navlinks {
   z-index: 0;
   background-image: url("BANNER2.png");
   background-repeat: no-repeat;
-  background-position: center center;
+  /* Compensa el encabezado fijo: el arte del segundo banner tiene texto pegado al borde superior. */
+  background-position: center calc(50% + 42px);
   background-size: cover;
   opacity: 0;
   pointer-events: none;
@@ -743,8 +744,8 @@ header .navlinks {
 
 /* Segundo banner: ajustes responsivos idénticos al banner principal */
 @media (max-width: 900px) {
-  .hero-banner .hero-slide-two {
-    background-position: 58% center;
+   .hero-banner .hero-slide-two {
+    background-position: 58% calc(50% + 30px);
   }
 }
 @media (max-width: 600px) {
