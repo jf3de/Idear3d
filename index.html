@@ -511,9 +511,10 @@ header .navlinks {
   z-index: 0;
   background-image: url("BANNER2.png");
   background-repeat: no-repeat;
-  /* Mismo encuadre que el banner principal. */
+  /* Las dos imágenes tienen prácticamente la misma proporción (3:1).
+     Se ajusta al mismo rectángulo del banner sin recorte ni zoom. */
   background-position: center center;
-  background-size: cover;
+  background-size: 100% 100%;
   opacity: 0;
   pointer-events: none;
   animation: heroBannerTwo 8s infinite;
@@ -744,8 +745,9 @@ header .navlinks {
 
 /* Segundo banner: ajustes responsivos idénticos al banner principal */
 @media (max-width: 900px) {
-     .hero-banner .hero-slide-two {
+  .hero-banner .hero-slide-two {
     background-position: center center;
+    background-size: 100% 100%;
   }
 }
 @media (max-width: 600px) {
