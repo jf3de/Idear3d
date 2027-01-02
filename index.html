@@ -511,8 +511,8 @@ header .navlinks {
   z-index: 0;
   background-image: url("BANNER2.png");
   background-repeat: no-repeat;
-  /* El segundo arte tiene el titular junto al borde superior: alinear arriba evita cortarlo. */
-  background-position: center top;
+  /* Mismo encuadre que el banner principal. */
+  background-position: center center;
   background-size: cover;
   opacity: 0;
   pointer-events: none;
@@ -744,14 +744,14 @@ header .navlinks {
 
 /* Segundo banner: ajustes responsivos idénticos al banner principal */
 @media (max-width: 900px) {
-    .hero-banner .hero-slide-two {
-    background-position: center top;
+     .hero-banner .hero-slide-two {
+    background-position: center center;
   }
 }
 @media (max-width: 600px) {
-   .hero-banner .hero-slide-two {
+    .hero-banner .hero-slide-two {
     background-size: auto 100%;
-    background-position: center top;
+    background-position: 63% bottom;
   }
 }
 </style>
